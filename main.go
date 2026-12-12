@@ -909,7 +909,7 @@ r.HEAD("/api/ping", func(c *gin.Context) {
 	
 	  "https://www.nasa.gov/news-release/feed/",
 	
-	  "https://www.space.com/feeds.xml",
+	  //"https://www.space.com/feeds.xml",
 	
 	  "https://feeds.arstechnica.com/arstechnica/science",
 	
