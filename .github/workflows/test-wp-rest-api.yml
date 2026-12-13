@@ -1,0 +1,39 @@
+
+name: Test WordPress REST API
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-wordpress:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Test create WordPress draft
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          RESPONSE=$(curl -sS \
+            -w "\nHTTP_STATUS:%{http_code}" \
+            -u "$WP_USERNAME:${WP_APP_PASSWORD// /}" \
+            -H "Content-Type: application/json" \
+            -X POST \
+            -d '{
+              "title": "Tes REST API LKazex",
+              "content": "Artikel percobaan untuk menguji koneksi GitHub Actions dengan WordPress REST API.",
+              "status": "draft"
+            }' \
+            "$WP_URL/wp-json/wp/v2/posts")
+
+          echo "$RESPONSE"
+
+          STATUS=$(echo "$RESPONSE" | sed -n 's/.*HTTP_STATUS://p')
+
+          if [ "$STATUS" != "201" ]; then
+            echo "Gagal membuat draft. HTTP Status: $STATUS"
+            exit 1
+          fi
+
+          echo "Berhasil! Draft berhasil dibuat di WordPress."
