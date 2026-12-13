@@ -2,30 +2,40 @@
 package main
 
 import (
+	"fmt"
 	"io"
 	"net/http"
 	"testing"
 )
 
 func TestWordPressConnection(t *testing.T) {
-	urls := []string{
-		"https://lkazex.web.id/",
-		"https://lkazex.web.id/wp-json/wp/v2/categories?search=Sains",
-		"https://lkazex.web.id/wp-json/wp/v2/users/me",
+	url := "https://lkazex.web.id/"
+
+	req, err := http.NewRequest("GET", url, nil)
+	if err != nil {
+		t.Fatal(err)
 	}
 
-	for _, url := range urls {
-		resp, err := http.Get(url)
-		if err != nil {
-			t.Logf("%s ERROR: %v", url, err)
-			continue
-		}
+	req.Header.Set(
+		"User-Agent",
+		"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/150.0.0.0 Safari/537.36",
+	)
+	req.Header.Set("Accept", "text/html,application/xhtml+xml")
 
-		body, _ := io.ReadAll(resp.Body)
-		resp.Body.Close()
+	client := &http.Client{}
 
-		t.Logf("URL: %s", url)
-		t.Logf("STATUS: %s", resp.Status)
-		t.Logf("RESPONSE: %s", string(body)[:min(len(body), 200)])
+	resp, err := client.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+
+	body, _ := io.ReadAll(resp.Body)
+
+	fmt.Println("HTTP STATUS:", resp.Status)
+	fmt.Println("RESPONSE:", string(body[:min(len(body), 300)]))
+
+	if resp.StatusCode != 200 {
+		t.Fatalf("Website masih menolak permintaan")
 	}
 }
