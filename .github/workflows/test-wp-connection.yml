@@ -1,36 +1,32 @@
 
-name: Diagnose WordPress SSL
+name: Test WordPress Connection
 
 on:
   workflow_dispatch:
 
 jobs:
-  diagnose:
+  test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check SSL Certificate
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Install Let's Encrypt YR2 Certificate
         run: |
-          echo "=== SSL CERTIFICATE ==="
-          echo | openssl s_client \
-            -connect lkazex.web.id:443 \
-            -servername lkazex.web.id \
-            -showcerts 2>/dev/null \
-            | openssl x509 -noout -subject -issuer
+          curl -fsSL http://yr2.i.lencr.org/ -o yr2.crt
+          openssl x509 -in yr2.crt -noout -subject -issuer
+          sudo cp yr2.crt /usr/local/share/ca-certificates/letsencrypt-yr2.crt
+          sudo update-ca-certificates
 
-          echo ""
-          echo "=== CERTIFICATE AUTHORITY ==="
-          echo | openssl s_client \
-            -connect lkazex.web.id:443 \
-            -servername lkazex.web.id \
-            -showcerts 2>/dev/null \
-            | openssl x509 -noout -text \
-            | grep -A4 "Authority Information Access" || true
-
-          echo ""
-          echo "=== CERTIFICATE CHAIN ==="
-          echo | openssl s_client \
-            -connect lkazex.web.id:443 \
-            -servername lkazex.web.id \
-            -showcerts 2>&1 \
-            | grep -E "Certificate chain|s:|i:|Verify return code"
+      - name: Test WordPress Authentication
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: go test -v -run TestWordPressConnection .
