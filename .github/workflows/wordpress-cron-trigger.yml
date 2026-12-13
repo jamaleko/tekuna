@@ -13,6 +13,6 @@ jobs:
     steps:
       - name: Trigger WordPress WP-Cron
         run: |
-          curl --fail --show-error --silent --location \
+          curl --insecure --fail --show-error --silent --location \
             --max-time 30 \
             "https://lkazex.web.id/wp-cron.php?doing_wp_cron"
