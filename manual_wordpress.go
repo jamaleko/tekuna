@@ -9,8 +9,36 @@ import (
 	"strings"
 )
 
+const usedArticlesFile = "used_articles.txt"
+
+func loadUsedArticles() (map[string]bool, error) {
+	used := make(map[string]bool)
+
+	data, err := os.ReadFile(usedArticlesFile)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return used, nil
+		}
+		return nil, err
+	}
+
+	for _, line := range strings.Split(string(data), "\n") {
+		link := strings.TrimSpace(line)
+		if link != "" {
+			used[link] = true
+		}
+	}
+
+	return used, nil
+}
+
 func GenerateManualWordPressDraft() error {
 	fmt.Println("MENGAMBIL SUMBER BERITA...")
+
+	usedArticles, err := loadUsedArticles()
+	if err != nil {
+		return fmt.Errorf("gagal membaca riwayat artikel: %w", err)
+	}
 
 	var allItems []FeedItem
 
@@ -51,18 +79,32 @@ func GenerateManualWordPressDraft() error {
 	priorityItems := FilterPriorityLinks(allItems)
 	priorityItems = RemoveBlockedKeywords(priorityItems)
 
-	if len(priorityItems) == 0 {
-		return fmt.Errorf("tidak ada artikel yang lolos filter")
+	// Hilangkan artikel yang pernah dibuat sebelumnya.
+	var newItems []FeedItem
+	seen := make(map[string]bool)
+
+	for _, item := range priorityItems {
+		link := strings.TrimSpace(item.Link)
+
+		if link == "" || usedArticles[link] || seen[link] {
+			continue
+		}
+
+		seen[link] = true
+		newItems = append(newItems, item)
 	}
 
-	fmt.Println("JUMLAH ARTIKEL LOLOS FILTER:", len(priorityItems))
+	if len(newItems) == 0 {
+		return fmt.Errorf("tidak ada artikel baru; semua sumber sudah pernah dibuat atau tidak lolos filter")
+	}
 
-	// Pilih artikel secara acak.
-	item := priorityItems[rand.Intn(len(priorityItems))]
+	fmt.Println("ARTIKEL BARU YANG TERSEDIA:", len(newItems))
+
+	// Pilih satu artikel secara acak.
+	item := newItems[rand.Intn(len(newItems))]
 
 	fmt.Println("SUMBER TERPILIH:", item.Link)
 
-	// Ambil isi artikel asli.
 	title, content, image, err := ScrapeArticle(item.Link)
 	if err != nil {
 		return fmt.Errorf("gagal mengambil artikel: %w", err)
@@ -104,7 +146,6 @@ func GenerateManualWordPressDraft() error {
 	newContent = regexp.MustCompile(`(?im)^ISI\s*:.*$`).ReplaceAllString(newContent, "")
 	newContent = strings.TrimSpace(newContent)
 
-	// Pertahankan HTML dari hasil Groq.
 	htmlContent := newContent
 
 	if !strings.Contains(strings.ToLower(htmlContent), "<p") &&
@@ -123,38 +164,62 @@ func GenerateManualWordPressDraft() error {
 		htmlContent = strings.Join(paragraphs, "\n")
 	}
 
-	// Simpan isi artikel dalam HTML.
-	err = os.WriteFile(
-		"wordpress-content.html",
-		[]byte(htmlContent),
-		0644,
-	)
-	if err != nil {
-		return err
-	}
+	// Gabungkan seluruh informasi ke satu file TXT.
+	var draft strings.Builder
 
-	// Buat ringkasan untuk GitHub Actions.
-	markdown := "# Draft Artikel WordPress\n\n"
-	markdown += "## Judul\n\n" + newTitle + "\n\n"
-	markdown += "## Link Gambar\n\n"
+	draft.WriteString("========================================\n")
+	draft.WriteString("JUDUL ARTIKEL\n")
+	draft.WriteString("========================================\n")
+	draft.WriteString(newTitle + "\n\n")
+
+	draft.WriteString("========================================\n")
+	draft.WriteString("LINK GAMBAR\n")
+	draft.WriteString("========================================\n")
 
 	if image != "" {
-		markdown += image + "\n\n"
+		draft.WriteString(image + "\n\n")
 	} else {
-		markdown += "Tidak ditemukan\n\n"
+		draft.WriteString("Tidak ditemukan\n\n")
 	}
 
-	markdown += "## Link Sumber\n\n" + item.Link + "\n\n"
-	markdown += "## Isi Artikel (HTML)\n\n"
-	markdown += "````html\n" + htmlContent + "\n````\n"
+	draft.WriteString("========================================\n")
+	draft.WriteString("LINK SUMBER\n")
+	draft.WriteString("========================================\n")
+	draft.WriteString(item.Link + "\n\n")
+
+	draft.WriteString("========================================\n")
+	draft.WriteString("ISI ARTIKEL (HTML)\n")
+	draft.WriteString("========================================\n\n")
+	draft.WriteString(htmlContent)
+	draft.WriteString("\n")
 
 	err = os.WriteFile(
-		"wordpress-draft.md",
-		[]byte(markdown),
+		"wordpress-draft.txt",
+		[]byte(draft.String()),
 		0644,
 	)
 	if err != nil {
-		return err
+		return fmt.Errorf("gagal menyimpan draft: %w", err)
+	}
+
+	// Catat sumber hanya setelah file draft berhasil dibuat.
+	file, err := os.OpenFile(
+		usedArticlesFile,
+		os.O_APPEND|os.O_CREATE|os.O_WRONLY,
+		0644,
+	)
+	if err != nil {
+		return fmt.Errorf("draft dibuat, tetapi gagal membuka riwayat: %w", err)
+	}
+
+	_, writeErr := file.WriteString(item.Link + "\n")
+	closeErr := file.Close()
+
+	if writeErr != nil {
+		return fmt.Errorf("draft dibuat, tetapi gagal menyimpan riwayat: %w", writeErr)
+	}
+	if closeErr != nil {
+		return fmt.Errorf("draft dibuat, tetapi gagal menutup riwayat: %w", closeErr)
 	}
 
 	fmt.Println("--------------------------------")
@@ -162,8 +227,8 @@ func GenerateManualWordPressDraft() error {
 	fmt.Println("JUDUL:", newTitle)
 	fmt.Println("GAMBAR:", image)
 	fmt.Println("SUMBER:", item.Link)
-	fmt.Println("FILE: wordpress-draft.md")
-	fmt.Println("FILE: wordpress-content.html")
+	fmt.Println("FILE: wordpress-draft.txt")
+	fmt.Println("SUMBER BERHASIL DICATAT")
 	fmt.Println("--------------------------------")
 
 	return nil
