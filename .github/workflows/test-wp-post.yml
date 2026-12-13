@@ -1,0 +1,19 @@
+
+name: Test WordPress POST
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-post:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Test POST without authentication
+        run: |
+          curl -k -sS -v \
+            -X POST \
+            -H "Content-Type: application/json" \
+            -d '{"test":"connection"}' \
+            -w "\nHTTP_STATUS:%{http_code}\n" \
+            "https://lkazex.web.id/wp-json/wp/v2/posts"
