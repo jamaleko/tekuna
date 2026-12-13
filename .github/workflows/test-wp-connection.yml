@@ -1,31 +1,36 @@
 
-name: Test WordPress Connection
+name: Diagnose WordPress SSL
 
 on:
   workflow_dispatch:
 
 jobs:
-  test:
+  diagnose:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: "1.24"
-
-      - name: Update CA Certificates
+      - name: Check SSL Certificate
         run: |
-          sudo apt-get update
-          sudo apt-get install --reinstall -y ca-certificates
-          sudo update-ca-certificates
+          echo "=== SSL CERTIFICATE ==="
+          echo | openssl s_client \
+            -connect lkazex.web.id:443 \
+            -servername lkazex.web.id \
+            -showcerts 2>/dev/null \
+            | openssl x509 -noout -subject -issuer
 
-      - name: Test WordPress Authentication
-        env:
-          WP_URL: ${{ secrets.WP_URL }}
-          WP_USERNAME: ${{ secrets.WP_USERNAME }}
-          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
-        run: go test -v -run TestWordPressConnection .
+          echo ""
+          echo "=== CERTIFICATE AUTHORITY ==="
+          echo | openssl s_client \
+            -connect lkazex.web.id:443 \
+            -servername lkazex.web.id \
+            -showcerts 2>/dev/null \
+            | openssl x509 -noout -text \
+            | grep -A4 "Authority Information Access" || true
+
+          echo ""
+          echo "=== CERTIFICATE CHAIN ==="
+          echo | openssl s_client \
+            -connect lkazex.web.id:443 \
+            -servername lkazex.web.id \
+            -showcerts 2>&1 \
+            | grep -E "Certificate chain|s:|i:|Verify return code"
