@@ -1,0 +1,18 @@
+
+name: WordPress Cron Trigger
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  trigger-wordpress:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger WordPress WP-Cron
+        run: |
+          curl --fail --show-error --silent --location \
+            --max-time 30 \
+            "https://lkazex.web.id/wp-cron.php?doing_wp_cron"
