@@ -12,8 +12,9 @@ jobs:
       - name: Test POST without authentication
         run: |
           curl -k -sS -v \
-            -X POST \
+            --http1.1 \
+            -H "Connection: close" \
             -H "Content-Type: application/json" \
-            -d '{"test":"connection"}' \
+            --data-binary '{"test":"connection"}' \
             -w "\nHTTP_STATUS:%{http_code}\n" \
             "https://lkazex.web.id/wp-json/wp/v2/posts"
