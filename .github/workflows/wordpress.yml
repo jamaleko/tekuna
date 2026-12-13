@@ -1,0 +1,44 @@
+
+name: WordPress Auto Post
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Install dependencies
+        run: go mod tidy
+
+      - name: Run WordPress Bot
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          sed -i 's/func main()/func oldMain()/g' main.go
+
+          cat > runner.go <<'EOF'
+          package main
+
+          import "log"
+
+          func main() {
+              if err := AutoPostWordPress(); err != nil {
+                  log.Fatal(err)
+              }
+          }
+          EOF
+
+          go run .
