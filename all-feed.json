@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-13T16:33:20Z",
-  "total": 11,
-  "new": 0,
+  "generated_at": "2026-12-13T23:11:23Z",
+  "total": 12,
+  "new": 1,
   "used": 11,
   "results": [
     {
@@ -21,6 +21,12 @@
       "link": "https://www.kompas.com/sains/read/2026/11/25/151008223/menelepon-di-tengah-bising-tapi-suara-tetap-jernih-apa-rahasianya",
       "used": true,
       "status": "pernah diproses"
+    },
+    {
+      "title": "Biji Pohonnya Pernah Mengorbit Bulan, Kini Tumbuh Berkembang di Bumi",
+      "link": "https://inet.detik.com/science/d-8796764/biji-pohonnya-pernah-mengorbit-bulan-kini-tumbuh-berkembang-di-bumi",
+      "used": false,
+      "status": "baru"
     },
     {
       "title": "Kuda Nil Sebrangi Lautan hingga ke Madagaskar, Ilmuwan Masih Bingung",
