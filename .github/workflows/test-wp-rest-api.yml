@@ -15,7 +15,7 @@ jobs:
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
         run: |
-          RESPONSE=$(curl -sS \
+          RESPONSE=$(curl -k -sS \
             -w "\nHTTP_STATUS:%{http_code}" \
             -u "$WP_USERNAME:${WP_APP_PASSWORD// /}" \
             -H "Content-Type: application/json" \
