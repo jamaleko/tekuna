@@ -52,7 +52,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add used_articles.txt
+          git add used_articles.txt wordpress-draft.txt
 
           if ! git diff --cached --quiet; then
             git commit -m "Update WordPress article history"
