@@ -17,12 +17,28 @@ jobs:
         with:
           go-version: "1.24"
 
-      - name: Install Let's Encrypt YR2 Certificate
+      - name: Install Let's Encrypt Certificate Chain
         run: |
-          curl -fsSL http://yr2.i.lencr.org/ -o yr2.crt
-          openssl x509 -in yr2.crt -noout -subject -issuer
-          sudo cp yr2.crt /usr/local/share/ca-certificates/letsencrypt-yr2.crt
+          sudo curl -fsSL https://letsencrypt.org/certs/gen-y/int-yr2.pem \
+            -o /usr/local/share/ca-certificates/letsencrypt-yr2.crt
+
+          sudo curl -fsSL https://letsencrypt.org/certs/gen-y/root-yr-by-x1.pem \
+            -o /usr/local/share/ca-certificates/letsencrypt-root-yr.crt
+
           sudo update-ca-certificates
+
+          echo "=== YR2 CERTIFICATE ==="
+          openssl x509 -in /usr/local/share/ca-certificates/letsencrypt-yr2.crt -noout -subject -issuer
+
+          echo "=== ROOT YR CERTIFICATE ==="
+          openssl x509 -in /usr/local/share/ca-certificates/letsencrypt-root-yr.crt -noout -subject -issuer
+
+      - name: Verify SSL Chain
+        run: |
+          echo | openssl s_client \
+            -connect lkazex.web.id:443 \
+            -servername lkazex.web.id \
+            -verify_return_error 2>&1 | tail -15
 
       - name: Test WordPress Authentication
         env:
