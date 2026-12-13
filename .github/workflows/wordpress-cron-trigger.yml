@@ -11,8 +11,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Trigger WordPress WP-Cron
+      
+      - name: Test WordPress WP-Cron
         run: |
-          curl --insecure --fail --show-error --silent --location \
-            --max-time 30 \
-            "https://lkazex.web.id/wp-cron.php?doing_wp_cron"
+          curl -k -v --http1.1 --max-time 30 "https://lkazex.web.id/wp-cron.php?doing_wp_cron"
+
