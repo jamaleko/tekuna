@@ -9,7 +9,7 @@ import (
 	"math/rand"
 	"mime"
 	"net/http"
-	"net/url"
+	//"net/url"
 	"path"
 	"regexp"
 	"strings"
@@ -35,10 +35,11 @@ type WPMedia struct {
 }
 
 type WPPost struct {
-	ID      int    `json:"id"`
-	Content struct {
-		Rendered string `json:"rendered"`
-	} `json:"content"`
+    ID int `json:"id"`
+    Content struct {
+        Raw      string `json:"raw"`
+        Rendered string `json:"rendered"`
+    } `json:"content"`
 }
 
 func NewWPClient() (*WPClient, error) {
@@ -114,35 +115,49 @@ func (wp *WPClient) getSainsCategory() (int, error) {
 
 // Mengecek apakah sumber artikel sudah pernah diterbitkan.
 func (wp *WPClient) sourceAlreadyPosted(source string) (bool, error) {
-	endpoint := "/wp-json/wp/v2/posts?search=" +
-		url.QueryEscape(source) +
-		"&status=any&per_page=100"
+    marker := "<!-- tekuna-source: " + source + " -->"
 
-	resp, err := wp.request("GET", endpoint, nil, "")
-	if err != nil {
-		return false, err
-	}
-	defer resp.Body.Close()
+    for page := 1; page <= 100; page++ {
+        endpoint := fmt.Sprintf(
+            "/wp-json/wp/v2/posts?status=any&context=edit&per_page=100&page=%d",
+            page,
+        )
 
-	if resp.StatusCode != http.StatusOK {
-		body, _ := io.ReadAll(resp.Body)
-		return false, fmt.Errorf("gagal mengecek duplikat: %s", string(body))
-	}
+        resp, err := wp.request("GET", endpoint, nil, "")
+        if err != nil {
+            return false, err
+        }
 
-	var posts []WPPost
-	if err := json.NewDecoder(resp.Body).Decode(&posts); err != nil {
-		return false, err
-	}
+        if resp.StatusCode != http.StatusOK {
+            body, _ := io.ReadAll(resp.Body)
+            resp.Body.Close()
+            return false, fmt.Errorf(
+                "gagal memeriksa artikel WordPress: %s",
+                string(body),
+            )
+        }
 
-	marker := "<!-- tekuna-source: " + source + " -->"
+        var posts []WPPost
+        err = json.NewDecoder(resp.Body).Decode(&posts)
+        resp.Body.Close()
 
-	for _, post := range posts {
-		if strings.Contains(post.Content.Rendered, marker) {
-			return true, nil
-		}
-	}
+        if err != nil {
+            return false, err
+        }
 
-	return false, nil
+        for _, post := range posts {
+            if strings.Contains(post.Content.Raw, marker) ||
+                strings.Contains(post.Content.Rendered, marker) {
+                return true, nil
+            }
+        }
+
+        if len(posts) < 100 {
+            return false, nil
+        }
+    }
+
+    return false, fmt.Errorf("terlalu banyak halaman artikel untuk diperiksa")
 }
 
 // Mengunggah gambar langsung ke WordPress Media Library.
