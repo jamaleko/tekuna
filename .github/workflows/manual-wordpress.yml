@@ -4,6 +4,15 @@ name: Manual WordPress Draft
 on:
   workflow_dispatch:
 
+# Izinkan Actions menyimpan riwayat ke repository.
+permissions:
+  contents: write
+
+# Cegah dua workflow berjalan bersamaan dan menimpa riwayat.
+concurrency:
+  group: manual-wordpress-draft
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -37,15 +46,29 @@ jobs:
 
           go run .
 
+      - name: Save Article History
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add used_articles.txt
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update WordPress article history"
+            git push
+          else
+            echo "Tidak ada perubahan riwayat."
+          fi
+
       - name: Show Article in Summary
         if: success()
-        run: cat wordpress-draft.md >> "$GITHUB_STEP_SUMMARY"
+        run: cat wordpress-draft.txt >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Save Article Files
+      - name: Save Draft TXT
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: wordpress-draft
-          path: |
-            wordpress-draft.md
-            wordpress-content.html
+          path: wordpress-draft.txt
+          if-no-files-found: error
