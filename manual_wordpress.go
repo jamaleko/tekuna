@@ -47,7 +47,7 @@ func GenerateManualWordPressDraft() error {
 		"https://dailysocial.id/feed",
 		"https://www.antaranews.com/rss/tekno.xml",
 		"https://www.nasa.gov/news-release/feed/",
-		"https://www.space.com/feeds.xml",
+		//"https://www.space.com/feeds.xml",
 		"https://feeds.arstechnica.com/arstechnica/science",
 		"https://www.sciencedaily.com/rss/space_time.xml",
 	}
