@@ -1,0 +1,68 @@
+name: Manual All Feed
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Gunakan grup yang sama dengan workflow artikel agar tidak bentrok saat commit.
+concurrency:
+  group: manual-wordpress-draft
+  cancel-in-progress: false
+
+jobs:
+  all-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Generate All Feed
+        run: |
+          sed -i 's/func main()/func oldMain()/g' main.go
+          cat > runner.go <<'RUNNER'
+          package main
+
+          import "log"
+
+          func main() {
+              if err := GenerateAllFeed(); err != nil {
+                  log.Fatal(err)
+              }
+          }
+          RUNNER
+          go run .
+
+      - name: Save All Feed JSON
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add all-feed.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update all RSS feed list"
+            git push
+          else
+            echo "All feed tidak berubah."
+          fi
+
+      - name: Show Feed Summary
+        if: success()
+        run: |
+          echo "## All Feed" >> "$GITHUB_STEP_SUMMARY"
+          echo "File all-feed.json berhasil dibuat." >> "$GITHUB_STEP_SUMMARY"
+          cat all-feed.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save All Feed Artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: all-feed
+          path: all-feed.json
+          if-no-files-found: error
