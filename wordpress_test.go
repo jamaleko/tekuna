@@ -2,7 +2,7 @@
 package main
 
 import (
-	"net/http"
+	"io"
 	"testing"
 )
 
@@ -23,9 +23,14 @@ func TestWordPressConnection(t *testing.T) {
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode != http.StatusOK {
-		t.Fatalf("Autentikasi gagal. Status: %s", resp.Status)
+	body, _ := io.ReadAll(resp.Body)
+
+	t.Logf("HTTP Status: %s", resp.Status)
+	t.Logf("WordPress Response: %s", string(body))
+
+	if resp.StatusCode != 200 {
+		t.Fatalf("Autentikasi gagal")
 	}
 
-	t.Log("Koneksi dan autentikasi WordPress berhasil!")
+	t.Log("Koneksi WordPress berhasil!")
 }
