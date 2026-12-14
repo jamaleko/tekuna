@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-13T23:19:56Z",
-  "total": 12,
-  "new": 0,
+  "generated_at": "2026-12-14T00:39:15Z",
+  "total": 13,
+  "new": 1,
   "used": 12,
   "results": [
     {
@@ -21,6 +21,12 @@
       "link": "https://www.kompas.com/sains/read/2026/11/25/151008223/menelepon-di-tengah-bising-tapi-suara-tetap-jernih-apa-rahasianya",
       "used": true,
       "status": "pernah diproses"
+    },
+    {
+      "title": "Anggaran NASA Dipangkas Trump, Dampaknya Bikin Ngeri",
+      "link": "https://inet.detik.com/science/d-8795984/anggaran-nasa-dipangkas-trump-dampaknya-bikin-ngeri",
+      "used": false,
+      "status": "baru"
     },
     {
       "title": "Biji Pohonnya Pernah Mengorbit Bulan, Kini Tumbuh Berkembang di Bumi",
