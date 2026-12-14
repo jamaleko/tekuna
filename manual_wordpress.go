@@ -95,7 +95,7 @@ func GenerateManualWordPressDraft() error {
 	}
 
 	if len(newItems) == 0 {
-	    log.Println("Tidak ada artikel baru; semua sumber sudah pernah dibuat atau tidak lolos filter")
+	    fmt.Println("Tidak ada artikel baru; semua sumber sudah pernah dibuat atau tidak lolos filter")
 	    return nil
 	}
 
