@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-14T00:39:15Z",
+  "generated_at": "2026-12-14T00:41:50Z",
   "total": 13,
-  "new": 1,
-  "used": 12,
+  "new": 0,
+  "used": 13,
   "results": [
     {
       "title": "Judul dari URL: puncak hujan meteor geminid 13 14 desember 2026 bisa muncul 150 meteor per",
@@ -25,8 +25,8 @@
     {
       "title": "Anggaran NASA Dipangkas Trump, Dampaknya Bikin Ngeri",
       "link": "https://inet.detik.com/science/d-8795984/anggaran-nasa-dipangkas-trump-dampaknya-bikin-ngeri",
-      "used": false,
-      "status": "baru"
+      "used": true,
+      "status": "pernah diproses"
     },
     {
       "title": "Biji Pohonnya Pernah Mengorbit Bulan, Kini Tumbuh Berkembang di Bumi",
