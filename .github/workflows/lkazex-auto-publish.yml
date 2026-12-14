@@ -3,7 +3,7 @@ name: LKazex Auto Publish
 
 on:
   schedule:
-    - cron: '3-58/5 * * * *'
+    - cron: '39 */1 * * *'
   workflow_dispatch:
 
 permissions:
