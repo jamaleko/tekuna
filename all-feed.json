@@ -1,14 +1,32 @@
 {
-  "generated_at": "2026-12-14T03:36:58Z",
-  "total": 11,
-  "new": 1,
-  "used": 10,
+  "generated_at": "2026-12-14T03:51:02Z",
+  "total": 14,
+  "new": 0,
+  "used": 14,
   "results": [
+    {
+      "title": "Judul dari URL: puncak hujan meteor geminid 13 14 desember 2026 bisa muncul 150 meteor per",
+      "link": "https://www.kompas.com/sains/read/2026/12/06/185427223/puncak-hujan-meteor-geminid-13-14-desember-2026-bisa-muncul-150-meteor-per",
+      "used": true,
+      "status": "pernah diproses"
+    },
+    {
+      "title": "Judul dari URL: evolusi sepatu lari mengenal teknologi di adidas evo sl 2",
+      "link": "https://www.kompas.com/sains/read/2026/12/03/214828823/evolusi-sepatu-lari-mengenal-teknologi-di-adidas-evo-sl-2",
+      "used": true,
+      "status": "pernah diproses"
+    },
+    {
+      "title": "Judul dari URL: menelepon di tengah bising tapi suara tetap jernih apa rahasianya",
+      "link": "https://www.kompas.com/sains/read/2026/11/25/151008223/menelepon-di-tengah-bising-tapi-suara-tetap-jernih-apa-rahasianya",
+      "used": true,
+      "status": "pernah diproses"
+    },
     {
       "title": "Ilmuwan Ungkap Rahasia Baru Tardigrada, Hewan Terkuat di Bumi",
       "link": "https://inet.detik.com/science/d-8796922/ilmuwan-ungkap-rahasia-baru-tardigrada-hewan-terkuat-di-bumi",
-      "used": false,
-      "status": "baru"
+      "used": true,
+      "status": "pernah diproses"
     },
     {
       "title": "Anggaran NASA Dipangkas Trump, Dampaknya Bikin Ngeri",
