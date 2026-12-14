@@ -95,7 +95,8 @@ func GenerateManualWordPressDraft() error {
 	}
 
 	if len(newItems) == 0 {
-		return fmt.Errorf("tidak ada artikel baru; semua sumber sudah pernah dibuat atau tidak lolos filter")
+	    log.Println("Tidak ada artikel baru; semua sumber sudah pernah dibuat atau tidak lolos filter")
+	    return nil
 	}
 
 	fmt.Println("ARTIKEL BARU YANG TERSEDIA:", len(newItems))
