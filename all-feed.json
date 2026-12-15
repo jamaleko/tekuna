@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-15T07:28:16Z",
+  "generated_at": "2026-12-15T14:58:09Z",
   "total": 9,
-  "new": 0,
-  "used": 9,
+  "new": 1,
+  "used": 8,
   "results": [
     {
       "title": "Judul dari URL: puncak hujan meteor geminid 13 14 desember 2026 bisa muncul 150 meteor per",
@@ -21,6 +21,12 @@
       "link": "https://www.kompas.com/sains/read/2026/11/25/151008223/menelepon-di-tengah-bising-tapi-suara-tetap-jernih-apa-rahasianya",
       "used": true,
       "status": "pernah diproses"
+    },
+    {
+      "title": "Roket Terkuat Dunia SpaceX Bersiap untuk Peluncuran Bersejarah",
+      "link": "https://inet.detik.com/science/d-8799221/roket-terkuat-dunia-spacex-bersiap-untuk-peluncuran-bersejarah",
+      "used": false,
+      "status": "baru"
     },
     {
       "title": "Ilmuwan Ungkap Rahasia Baru Tardigrada, Hewan Terkuat di Bumi",
@@ -49,12 +55,6 @@
     {
       "title": "50.000 Cermin Raksasa Mau Dikirim ke Antariksa, Ilmuwan Teriak",
       "link": "https://inet.detik.com/science/d-8795733/50-000-cermin-raksasa-mau-dikirim-ke-antariksa-ilmuwan-teriak",
-      "used": true,
-      "status": "pernah diproses"
-    },
-    {
-      "title": "Burung Trulek Jawa Resmi Dinyatakan Punah, Habitat Hilang Gegara Manusia",
-      "link": "https://inet.detik.com/science/d-8794227/burung-trulek-jawa-resmi-dinyatakan-punah-habitat-hilang-gegara-manusia",
       "used": true,
       "status": "pernah diproses"
     }
