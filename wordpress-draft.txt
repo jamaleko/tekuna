@@ -1,48 +1,42 @@
 ========================================
 JUDUL ARTIKEL
 ========================================
-Tanaman di Mars: Stroberi, Mentimun, dan Basil Lemon Siap Ditanam untuk Misi Luar Angkasa
+Longsor Geologi Bengkulu: Mengungkap Harta Karun Batu di Tebing Sungai Air Manna
 
 ========================================
 LINK GAMBAR
 ========================================
-https://awsimages.detik.net.id/api/wm/2025/04/24/stroberi-korea-1745470745634_169.jpeg?wid=54&w=1200&v=1&t=jpeg
+https://awsimages.detik.net.id/api/wm/2026/12/16/tebing-di-bengkulu-selatan-1797406774169_169.webp?wid=54&w=1200&v=1&t=jpeg
 
 ========================================
 LINK SUMBER
 ========================================
-https://inet.detik.com/science/d-8801325/nasa-mau-terbangkan-stroberi-kemangi-dan-mentimun-ke-mars-buat-apa-ya
+https://inet.detik.com/science/d-8800841/longsor-singkap-harta-karun-geologi-tersembunyi-di-tebing-bengkulu
 
 ========================================
 ISI ARTIKEL (HTML)
 ========================================
 
-<h2>Pentingnya Tanaman Segar dalam Misi Mars</h2>
-<p>Tanaman di Mars menjadi fokus utama NASA untuk memastikan astronaut memiliki makanan segar selama perjalanan panjang. Ketika manusia menyiapkan diri untuk menjejakkan kaki di planet merah, tantangan tidak hanya soal roket dan bahan bakar, melainkan juga soal cara menyediakan nutrisi yang cukup dan beragam di ruang terbatas. Selama tujuh hingga sepuluh bulan perjalanan satu arah ke Mars, kru akan sangat bergantung pada makanan kemasan yang telah diawetkan. Namun, menu yang monoton dapat menimbulkan <em>menu fatigue</em>, kondisi di mana selera makan menurun karena kebosanan rasa.</p>
+<h2>Fenomena longsor yang membuka tabir geologi</h2>
+<p>Longsor geologi Bengkulu kini menjadi sorotan karena menampakkan lapisan batuan tersembunyi di tebing Sungai Air Manna. Kejadian ini mengingatkan kita bahwa tanah yang runtuh tidak selalu sekadar menghilangkan permukaan, melainkan dapat menjadi jendela bagi ilmuwan untuk melihat struktur batuan yang selama ini tertutup oleh tanah, vegetasi, dan proses pelapukan. Pada kasus ini, tebing yang berada di Desa Bandar Agung, Kecamatan Ulu Manna, Kabupaten Bengkulu Selatan menampilkan formasi yang menyerupai bangunan kuno, memicu rasa penasaran baik warga setempat maupun para ahli geologi.</p>
 
-<h2>Stroberi: Buah Kecil dengan Potensi Besar</h2>
-<p>Di antara tanaman yang diuji, stroberi muncul sebagai kandidat menarik. Peneliti dari NASA Kennedy Space Center bekerja sama dengan University of Melbourne dan University of Western Australia menguji dua varietas stroberi dalam lingkungan yang meniru kondisi luar angkasa. "Varietas Delizz menghasilkan buah berukuran besar dan berair, sementara varietas liar cenderung menghasilkan buah kecil berwarna kuning serta sulur berlebih," ungkap tim peneliti Australia. Setelah 78 hari percobaan, Delizz menunjukkan pertumbuhan yang lebih konsisten, menghasilkan buah merah berukuran besar yang cocok untuk dikonsumsi langsung atau dijadikan bahan tambahan pada makanan kemasan.</p>
+<h2>Peran aliran sungai dalam memicu erosi intensif</h2>
+<p>Menurut Dr. Astyka Pamumpuni, dosen teknik geologi di Fakultas Ilmu dan Teknologi Kebumian (FITB) Institut Teknologi Bandung (ITB), dinamika aliran sungai menjadi faktor utama yang memicu pengikisan pada tebing. Ia menjelaskan bahwa ketika aliran sungai berubah arah, tekanan air pada sisi yang berlawanan menjadi lebih kuat, sehingga mengikis material penopang secara bertahap. "Sungai itu, kalau dia belok, misalnya sungainya lurus kemudian belok ke kanan, maka di ujung kirinya itu erosinya akan lebih intensif," Astyka menyampaikan dalam wawancara dengan detikINET pada Rabu (16/12/2026).</p>
 
-<h2>Mengapa Stroberi Cocok untuk Sistem Pertanian Antariksa?</h2>
-<p>Ukuran kecil, kandungan vitamin, dan kemampuan penyerbukan mandiri menjadikan stroberi pilihan yang praktis. Tanaman ini tidak memerlukan ruang luas, sehingga cocok untuk modul pertanian yang terbatas. Selain itu, rasa manis alami stroberi dapat menyegarkan menu yang biasanya bersifat asin atau kering, membantu mengurangi rasa bosan pada astronaut.</p>
+<h2>Bagaimana proses erosi mengubah kestabilan tebing</h2>
+<p>Pengikisan yang berlangsung terus-menerus mengurangi ketebalan lapisan batuan di bagian dasar tebing. Ketika material penopang semakin tipis, beban di atasnya tidak lagi memiliki dukungan yang memadai, sehingga potensi runtuh menjadi semakin tinggi. Dr. Astyka menambahkan bahwa karakteristik batuan sangat menentukan seberapa cepat proses ini terjadi. Batuan yang kompak dan kuat cenderung tetap tegak meski mengalami erosi, sementara batuan yang lebih lemah atau berpori akan menghasilkan lereng yang lebih landai dan rentan longsor.</p>
 
-<h2>Mentimun: Penyedia Kesegaran dan Keamanan Pangan</h2>
-<p>Penelitian yang dipublikasikan pada Agustus 2026 dalam jurnal <i>HortScience</i> menyoroti potensi mentimun sebagai tanaman pendukung. Dalam simulasi penerbangan antariksa, mentimun menghasilkan daun yang sedikit lebih besar namun tetap memberikan pasokan bagian tanaman yang dapat dimakan secara konsisten. "Menambahkan mentimun ke dalam sistem pertanian luar angkasa dapat menurunkan risiko kegagalan panen karena diversifikasi tanaman," kata seorang ilmuwan dari tim riset tersebut. Dengan menanam lebih dari satu jenis tanaman, NASA berharap sistem pangan tidak akan tergantung pada satu komoditas saja.</p>
+<h2>Penemuan batuan lama yang terungkap setelah runtuh</h2>
+<p>Dalam konteks tebing di Bengkulu, Astyka berpendapat bahwa bagian bawah tebing memiliki tingkat resistensi yang cukup tinggi, sehingga selama bertahun‑tahun mampu menahan beban lapisan atas. Namun, seiring waktu, erosi menggerus lapisan penopang tersebut hingga titik kritis tercapai. "Jadi mungkin ada bagian yang cukup resisten di bagian bawah yang tergerus, kemudian ketika sudah pada tahap dia tidak bisa menahan lagi, baru kemudian lereng atau dindingnya ini sebagian jatuh dan menyingkap batuan. Nah, batuannya sebenarnya sudah ada dari lama," paparnya, menegaskan bahwa apa yang kini terlihat bukanlah formasi baru, melainkan batuan yang telah lama tersembunyi.</p>
 
-<h2>Basil Lemon: Sentuhan Aroma untuk Mengatasi Menu Fatigue</h2>
-<p>Selain buah dan sayur, NASA juga menguji tanaman herbal seperti basil lemon, varietas kemangi dengan aroma jeruk. Penelitian di Kennedy Space Center menunjukkan bahwa meskipun basil lemon tidak menyumbang kalori signifikan, daun herbal ini dapat mengubah rasa makanan kemasan yang berulang-ulang. "Daun basil lemon dapat menambah dimensi rasa pada hidangan, sehingga astronaut tidak harus terus-menerus mengonsumsi makanan dengan cita rasa yang sama," jelas peneliti yang memimpin proyek tersebut.</p>
+<h2>Pengaruh iklim tropis terhadap pelapukan batuan</h2>
+<p>Faktor lain yang memperparah ketidakjelasan struktur batuan di Indonesia adalah tingkat pelapukan yang tinggi. Curah hujan yang melimpah serta vegetasi yang lebat mempercepat proses pelapukan, mengubah batuan menjadi tanah dalam waktu relatif singkat. Astyka menjelaskan bahwa lapisan-lapisan rekahan atau stratifikasi yang semula jelas dapat tertutup oleh material pelapukan, sehingga sulit terdeteksi dari permukaan. "Dindingnya jadi fresh. Batuannya seakan-akan baru muncul, tetapi sebenarnya lebih ke seperti 'tutupnya' kita hilangkan," ujarnya, menggambarkan bagaimana longsor berperan sebagai "pencuci" alami yang mengungkapkan kembali permukaan batuan yang segar.</p>
 
-<h2>Manfaat Tambahan Tanaman dalam Sistem Pendukung Kehidupan</h2>
-<p>Tanaman tidak hanya berfungsi sebagai sumber makanan. Sebuah studi yang diterbitkan dalam jurnal <i>Life Sciences in Space Research</i> mengungkapkan bahwa tanaman dapat menyerap karbon dioksida dan menghasilkan oksigen melalui fotosintesis, sekaligus membantu daur ulang air. "Integrasi pertanian berbasis tanaman ke dalam modul ruang angkasa dapat meningkatkan keberlanjutan sistem pendukung kehidupan," kata peneliti Kate Nakashima, salah satu penulis studi tersebut. Dengan memanfaatkan proses alami ini, misi jangka panjang dapat mengurangi ketergantungan pada suplai logistik dari Bumi.</p>
+<h2>Manfaat ilmiah dari penampakan batuan baru</h2>
+<p>Ketika lapisan batuan kembali terlihat, para geolog dapat memetakan susunan stratigrafi, mengidentifikasi jenis batuan, serta menilai sejarah tektonik wilayah tersebut. Penampakan ini memberikan data penting untuk memahami evolusi geologi Bengkulu, termasuk potensi sumber daya mineral dan risiko geologi di masa depan. Selain itu, informasi tentang struktur batuan dapat membantu pihak berwenang dalam merencanakan mitigasi bencana, terutama di daerah yang rawan longsor dan erosi.</p>
 
-<h2>Logistik dan Tantangan Teknis</h2>
-<p>Menanam tanaman di lingkungan mikrogravitasi bukan tanpa hambatan. Keterbatasan ruang, kebutuhan cahaya buatan, serta kontrol suhu dan kelembaban menjadi faktor kritis. Oleh karena itu, pemilihan varietas yang menghasilkan buah atau daun dengan ukuran optimal sangat penting. Varietas liar yang menghasilkan sulur berlebih, misalnya, dianggap kurang efisien karena menghabiskan ruang yang berharga. Penelitian terus mengoptimalkan sistem hidroponik dan aeroponik untuk memastikan pertumbuhan yang stabil dalam kondisi terbatas.</p>
+<h2>Implikasi bagi masyarakat lokal dan kebijakan daerah</h2>
+<p>Penemuan ini tidak hanya penting bagi dunia akademik, tetapi juga memiliki dampak langsung pada komunitas sekitar. Warga Desa Bandar Agung kini lebih sadar akan bahaya longsor, sekaligus melihat peluang wisata geologi yang dapat meningkatkan perekonomian lokal. Pemerintah daerah diharapkan dapat memanfaatkan data geologi terbaru untuk memperkuat sistem peringatan dini, memperbaiki tata ruang, serta mengembangkan program edukasi tentang pengelolaan lahan yang berkelanjutan.</p>
 
-<h2>Strategi Diversifikasi untuk Keamanan Pangan</h2>
-<p>Strategi menanam beberapa jenis tanaman sekaligus menjadi kunci untuk mengurangi risiko kegagalan panen. Jika satu tanaman mengalami stres atau pertumbuhan terhambat, tanaman lain masih dapat menyediakan nutrisi yang dibutuhkan. "Diversifikasi tidak hanya meningkatkan ketersediaan makanan, tetapi juga memberikan variasi rasa yang penting bagi kesehatan mental astronaut," ujar seorang ahli gizi antariksa yang terlibat dalam perencanaan misi Mars.</p>
-
-<h2>Masa Depan Pertanian Luar Angkasa</h2>
-<p>Dengan hasil positif dari percobaan stroberi, mentimun, dan basil lemon, NASA semakin yakin bahwa pertanian luar angkasa dapat menjadi bagian integral dari misi Mars yang berkelanjutan. Penelitian lanjutan akan mengeksplorasi varietas lain, termasuk sayuran berakar dan biji-bijian, untuk menciptakan sistem pangan yang lebih lengkap. Jika berhasil, astronaut tidak hanya akan menikmati makanan segar, tetapi juga akan berkontribusi pada sirkulasi udara dan air di dalam habitat mereka.</p>
-
-<h2>Kesimpulan</h2>
-<p>Tanaman di Mars bukan sekadar eksperimen ilmiah; mereka merupakan solusi praktis untuk mengatasi tantangan nutrisi, psikologis, dan lingkungan dalam misi luar angkasa. Stroberi yang berukuran kecil namun bergizi, mentimun yang dapat memberikan pasokan konstan, serta basil lemon yang menambah rasa, semuanya menunjukkan bahwa dapur antariksa dapat menjadi lebih hidup. Dengan terus mengembangkan teknologi pertanian ruang angkasa, NASA menyiapkan fondasi bagi manusia untuk tidak hanya bertahan, tetapi juga menikmati kehidupan di planet merah.</p>
+<h2>Kesimpulan: Longsor sebagai agen pembuka rahasia bumi</h2>
+<p>Longsor geologi Bengkulu memperlihatkan bagaimana proses alam yang tampak destruktif sekaligus dapat menjadi sarana untuk mengungkap rahasia bumi yang tersembunyi. Dari dinamika aliran sungai yang memicu erosi, hingga pelapukan intensif yang menutupi batuan, semua faktor berinteraksi menghasilkan momen langka di mana lapisan batuan lama kembali muncul ke permukaan. Dengan pemahaman yang lebih baik tentang mekanisme ini, baik ilmuwan maupun pembuat kebijakan dapat merancang strategi yang lebih efektif untuk mengelola risiko bencana sekaligus memanfaatkan potensi geologi yang ada.</p>
