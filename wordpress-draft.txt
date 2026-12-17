@@ -1,42 +1,48 @@
 ========================================
 JUDUL ARTIKEL
 ========================================
-Super Heavy Booster 24 Tiba di Florida, Persiapan Peluncuran Starship 2027 Semakin Dekat
+Tanaman di Mars: Stroberi, Mentimun, dan Basil Lemon Siap Ditanam untuk Misi Luar Angkasa
 
 ========================================
 LINK GAMBAR
 ========================================
-https://awsimages.detik.net.id/api/wm/2026/12/15/super-heavy-booster-24-1797319246850_169.webp?wid=54&w=1200&v=1&t=jpeg
+https://awsimages.detik.net.id/api/wm/2025/04/24/stroberi-korea-1745470745634_169.jpeg?wid=54&w=1200&v=1&t=jpeg
 
 ========================================
 LINK SUMBER
 ========================================
-https://inet.detik.com/science/d-8799221/roket-terkuat-dunia-spacex-bersiap-untuk-peluncuran-bersejarah
+https://inet.detik.com/science/d-8801325/nasa-mau-terbangkan-stroberi-kemangi-dan-mentimun-ke-mars-buat-apa-ya
 
 ========================================
 ISI ARTIKEL (HTML)
 ========================================
 
-<h2>Kedatangan Super Heavy Booster 24 di Kennedy Space Center</h2>
-<p>Super Heavy Booster 24 tiba di Kennedy Space Center, menandai langkah penting menuju peluncuran Starship pertama dari Florida pada 2027. Pada Sabtu (12/12/2026), roket pendorong raksasa milik SpaceX ini mengakhiri perjalanan lebih dari 1.600 km dari fasilitas Starbase di Texas. Kedatangan tersebut diumumkan lewat unggahan resmi di platform X, menegaskan bahwa persiapan untuk mengoperasikan lokasi peluncuran kedua di Amerika Serikat kini berada pada fase akhir.</p>
+<h2>Pentingnya Tanaman Segar dalam Misi Mars</h2>
+<p>Tanaman di Mars menjadi fokus utama NASA untuk memastikan astronaut memiliki makanan segar selama perjalanan panjang. Ketika manusia menyiapkan diri untuk menjejakkan kaki di planet merah, tantangan tidak hanya soal roket dan bahan bakar, melainkan juga soal cara menyediakan nutrisi yang cukup dan beragam di ruang terbatas. Selama tujuh hingga sepuluh bulan perjalanan satu arah ke Mars, kru akan sangat bergantung pada makanan kemasan yang telah diawetkan. Namun, menu yang monoton dapat menimbulkan <em>menu fatigue</em>, kondisi di mana selera makan menurun karena kebosanan rasa.</p>
 
-<h2>Proses Pemindahan ke Fasilitas Gigabay</h2>
-<p>Setelah menurunkan diri di dermaga, booster dipindahkan pada Minggu (13/12) pagi menggunakan kendaraan modular berpenggerak mandiri. Jarak sekitar 6,4 km menghubungkan dermaga dengan Gigabay, fasilitas baru SpaceX yang dirancang khusus untuk integrasi dan pengujian Starship. Selama proses, tim teknisi memastikan setiap sambungan dan sensor berada dalam kondisi optimal sebelum roket masuk ke tahap perakitan selanjutnya.</p>
+<h2>Stroberi: Buah Kecil dengan Potensi Besar</h2>
+<p>Di antara tanaman yang diuji, stroberi muncul sebagai kandidat menarik. Peneliti dari NASA Kennedy Space Center bekerja sama dengan University of Melbourne dan University of Western Australia menguji dua varietas stroberi dalam lingkungan yang meniru kondisi luar angkasa. "Varietas Delizz menghasilkan buah berukuran besar dan berair, sementara varietas liar cenderung menghasilkan buah kecil berwarna kuning serta sulur berlebih," ungkap tim peneliti Australia. Setelah 78 hari percobaan, Delizz menunjukkan pertumbuhan yang lebih konsisten, menghasilkan buah merah berukuran besar yang cocok untuk dikonsumsi langsung atau dijadikan bahan tambahan pada makanan kemasan.</p>
 
-<h2>Persiapan di Launch Complex 39A</h2>
-<p>Setelah melewati serangkaian inspeksi di Gigabay, Super Heavy Booster 24 akan dipindahkan ke Launch Complex 39A (LC‑39A). Lokasi ikonik ini pernah menjadi panggung peluncuran roket Saturn V yang mengantarkan manusia ke Bulan, serta pesawat ulang-alik NASA. SpaceX menyewa kompleks ini sejak 2014 dan secara bertahap mengubahnya menjadi basis peluncuran Starship. "Super Heavy telah tiba di Kennedy Space Center NASA, membawa kita selangkah lebih dekat untuk meluncurkan Starship dari Florida," tulis SpaceX dalam pernyataan resmi mereka.</p>
+<h2>Mengapa Stroberi Cocok untuk Sistem Pertanian Antariksa?</h2>
+<p>Ukuran kecil, kandungan vitamin, dan kemampuan penyerbukan mandiri menjadikan stroberi pilihan yang praktis. Tanaman ini tidak memerlukan ruang luas, sehingga cocok untuk modul pertanian yang terbatas. Selain itu, rasa manis alami stroberi dapat menyegarkan menu yang biasanya bersifat asin atau kering, membantu mengurangi rasa bosan pada astronaut.</p>
 
-<h2>Teknologi Super Heavy dan Starship yang Revolusioner</h2>
-<p>Super Heavy berfungsi sebagai tahap pertama dalam sistem roket Starship, mengusung 33 mesin Raptor yang memanfaatkan metana cair dan oksigen cair sebagai propelan. Ketika digabungkan dengan wahana Starship, total tinggi kendaraan mencapai sekitar 124 meter. Pada konfigurasi V3, daya dorong yang dihasilkan mencapai 18 juta pon, melampaui dua kali kekuatan roket Saturn V maupun Space Launch System (SLS) milik NASA. Keunggulan utama terletak pada kemampuan kembali dan penangkapan kembali kedua tahap roket menggunakan lengan mekanis "chopsticks" yang terpasang di menara peluncuran.</p>
+<h2>Mentimun: Penyedia Kesegaran dan Keamanan Pangan</h2>
+<p>Penelitian yang dipublikasikan pada Agustus 2026 dalam jurnal <i>HortScience</i> menyoroti potensi mentimun sebagai tanaman pendukung. Dalam simulasi penerbangan antariksa, mentimun menghasilkan daun yang sedikit lebih besar namun tetap memberikan pasokan bagian tanaman yang dapat dimakan secara konsisten. "Menambahkan mentimun ke dalam sistem pertanian luar angkasa dapat menurunkan risiko kegagalan panen karena diversifikasi tanaman," kata seorang ilmuwan dari tim riset tersebut. Dengan menanam lebih dari satu jenis tanaman, NASA berharap sistem pangan tidak akan tergantung pada satu komoditas saja.</p>
 
-<h2>Peran Starship dalam Misi Artemis NASA</h2>
-<p>Selain menjadi tulang punggung bisnis peluncuran komersial SpaceX, Starship juga menjadi komponen krusial dalam program Artemis NASA. Versi modifikasi Starship dipilih sebagai Human Landing System (HLS) untuk misi pendaratan manusia di Bulan. Artemis III, yang dijadwalkan pada 2027, akan menampilkan demonstrasi docking di orbit Bumi, sementara Artemis IV menargetkan pendaratan manusia di Bulan paling cepat pada 2028. Namun, tantangan besar masih mengintai, terutama terkait pengisian bahan bakar di orbit Bumi yang diperkirakan memerlukan 10‑20 penerbangan tanker sebelum Starship dapat meluncur ke Bulan.</p>
+<h2>Basil Lemon: Sentuhan Aroma untuk Mengatasi Menu Fatigue</h2>
+<p>Selain buah dan sayur, NASA juga menguji tanaman herbal seperti basil lemon, varietas kemangi dengan aroma jeruk. Penelitian di Kennedy Space Center menunjukkan bahwa meskipun basil lemon tidak menyumbang kalori signifikan, daun herbal ini dapat mengubah rasa makanan kemasan yang berulang-ulang. "Daun basil lemon dapat menambah dimensi rasa pada hidangan, sehingga astronaut tidak harus terus-menerus mengonsumsi makanan dengan cita rasa yang sama," jelas peneliti yang memimpin proyek tersebut.</p>
 
-<h2>Tantangan Teknis dan Lingkungan yang Dihadapi</h2>
-<p>Menangkap kedua tahap roket dalam satu penerbangan tetap menjadi ujian berat bagi SpaceX. Meskipun berhasil menahan booster Super Heavy dan wahana Starship secara terpisah, integrasi penangkapan simultan belum terwujud. Di sisi lain, kajian lingkungan federal menilai potensi hingga 120 peluncuran Starship per tahun dari dua fasilitas di Florida. Administrasi Penerbangan Federal AS (FAA) telah menyetujui kemungkinan 44 peluncuran tahunan dari LC‑39A, sementara studi untuk tambahan 76 peluncuran di Space Launch Complex 37 masih berlangsung.</p>
+<h2>Manfaat Tambahan Tanaman dalam Sistem Pendukung Kehidupan</h2>
+<p>Tanaman tidak hanya berfungsi sebagai sumber makanan. Sebuah studi yang diterbitkan dalam jurnal <i>Life Sciences in Space Research</i> mengungkapkan bahwa tanaman dapat menyerap karbon dioksida dan menghasilkan oksigen melalui fotosintesis, sekaligus membantu daur ulang air. "Integrasi pertanian berbasis tanaman ke dalam modul ruang angkasa dapat meningkatkan keberlanjutan sistem pendukung kehidupan," kata peneliti Kate Nakashima, salah satu penulis studi tersebut. Dengan memanfaatkan proses alami ini, misi jangka panjang dapat mengurangi ketergantungan pada suplai logistik dari Bumi.</p>
 
-<h2>Prospek Peluncuran Starship dari Florida</h2>
-<p>CEO SpaceX Elon Musk sebelumnya menyiratkan bahwa peluncuran perdana Starship dari Florida dapat terjadi pada Januari 2027, asalkan uji terbang ke-16 dari Texas pada Desember 2026 berjalan sesuai rencana. Direktur Kennedy Space Center, Brian Hughes, menambahkan bahwa akhir Januari menjadi jendela realistis bila semua tahapan pengujian selesai tepat waktu. Dengan Booster 24 yang kini berada di Florida, SpaceX semakin dekat mengaktifkan infrastruktur lengkap untuk mengoperasikan Starship secara reguler, membuka peluang frekuensi peluncuran yang jauh lebih tinggi dibandingkan era sebelumnya.</p>
+<h2>Logistik dan Tantangan Teknis</h2>
+<p>Menanam tanaman di lingkungan mikrogravitasi bukan tanpa hambatan. Keterbatasan ruang, kebutuhan cahaya buatan, serta kontrol suhu dan kelembaban menjadi faktor kritis. Oleh karena itu, pemilihan varietas yang menghasilkan buah atau daun dengan ukuran optimal sangat penting. Varietas liar yang menghasilkan sulur berlebih, misalnya, dianggap kurang efisien karena menghabiskan ruang yang berharga. Penelitian terus mengoptimalkan sistem hidroponik dan aeroponik untuk memastikan pertumbuhan yang stabil dalam kondisi terbatas.</p>
 
-<h2>Kesimpulan: Langkah Besar Menuju Era Antariksa Baru</h2>
-<p>Kedatangan Super Heavy Booster 24 bukan sekadar pemindahan logistik; ia menandai transformasi signifikan dalam strategi peluncuran SpaceX. Dari proses pemindahan yang cermat, pengujian di Gigabay, hingga persiapan di LC‑39A yang sarat sejarah, setiap tahap memperkuat posisi SpaceX sebagai pionir teknologi roket dapat digunakan kembali. Jika semua rencana berjalan lancar, peluncuran Starship pertama dari Florida pada 2027 tidak hanya akan menjadi pencapaian teknis, tetapi juga langkah penting bagi program Artemis dan ambisi manusia untuk kembali ke Bulan serta menjelajah lebih jauh ke Mars.</p>
+<h2>Strategi Diversifikasi untuk Keamanan Pangan</h2>
+<p>Strategi menanam beberapa jenis tanaman sekaligus menjadi kunci untuk mengurangi risiko kegagalan panen. Jika satu tanaman mengalami stres atau pertumbuhan terhambat, tanaman lain masih dapat menyediakan nutrisi yang dibutuhkan. "Diversifikasi tidak hanya meningkatkan ketersediaan makanan, tetapi juga memberikan variasi rasa yang penting bagi kesehatan mental astronaut," ujar seorang ahli gizi antariksa yang terlibat dalam perencanaan misi Mars.</p>
+
+<h2>Masa Depan Pertanian Luar Angkasa</h2>
+<p>Dengan hasil positif dari percobaan stroberi, mentimun, dan basil lemon, NASA semakin yakin bahwa pertanian luar angkasa dapat menjadi bagian integral dari misi Mars yang berkelanjutan. Penelitian lanjutan akan mengeksplorasi varietas lain, termasuk sayuran berakar dan biji-bijian, untuk menciptakan sistem pangan yang lebih lengkap. Jika berhasil, astronaut tidak hanya akan menikmati makanan segar, tetapi juga akan berkontribusi pada sirkulasi udara dan air di dalam habitat mereka.</p>
+
+<h2>Kesimpulan</h2>
+<p>Tanaman di Mars bukan sekadar eksperimen ilmiah; mereka merupakan solusi praktis untuk mengatasi tantangan nutrisi, psikologis, dan lingkungan dalam misi luar angkasa. Stroberi yang berukuran kecil namun bergizi, mentimun yang dapat memberikan pasokan konstan, serta basil lemon yang menambah rasa, semuanya menunjukkan bahwa dapur antariksa dapat menjadi lebih hidup. Dengan terus mengembangkan teknologi pertanian ruang angkasa, NASA menyiapkan fondasi bagi manusia untuk tidak hanya bertahan, tetapi juga menikmati kehidupan di planet merah.</p>
