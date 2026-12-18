@@ -1,4 +1,3 @@
-
 package main
 
 import (
@@ -10,6 +9,26 @@ import (
 )
 
 const usedArticlesFile = "used_articles.txt"
+
+// Mengambil satu bagian dari respons AI berdasarkan label.
+func extractAISection(content, label string) string {
+	labels := `JUDUL|SEO TITLE|META DESCRIPTION|FOCUS KEYPHRASE|SEO SLUG|ISI`
+
+	pattern := `(?is)(?:^|\n)\s*` +
+		regexp.QuoteMeta(label) +
+		`\s*:\s*(.*?)(?=\n\s*(?:` +
+		labels +
+		`)\s*:|\z)`
+
+	re := regexp.MustCompile(pattern)
+	matches := re.FindStringSubmatch(content)
+
+	if len(matches) < 2 {
+		return ""
+	}
+
+	return strings.TrimSpace(matches[1])
+}
 
 func loadUsedArticles() (map[string]bool, error) {
 	used := make(map[string]bool)
@@ -95,8 +114,8 @@ func GenerateManualWordPressDraft() error {
 	}
 
 	if len(newItems) == 0 {
-	    fmt.Println("Tidak ada artikel baru; semua sumber sudah pernah dibuat atau tidak lolos filter")
-	    return nil
+		fmt.Println("Tidak ada artikel baru; semua sumber sudah pernah dibuat atau tidak lolos filter")
+		return nil
 	}
 
 	fmt.Println("ARTIKEL BARU YANG TERSEDIA:", len(newItems))
@@ -127,24 +146,32 @@ func GenerateManualWordPressDraft() error {
 	rewrite = strings.ReplaceAll(rewrite, "“", `"`)
 	rewrite = strings.ReplaceAll(rewrite, "”", `"`)
 
-	re := regexp.MustCompile(`(?is)JUDUL\s*:\s*(.*?)\s*ISI\s*:\s*(.*)`)
-	matches := re.FindStringSubmatch(rewrite)
+	// Ambil seluruh bagian dari respons AI.
+	newTitle := extractAISection(rewrite, "JUDUL")
+	seoTitle := extractAISection(rewrite, "SEO TITLE")
+	metaDescription := extractAISection(rewrite, "META DESCRIPTION")
+	focusKeyphrase := extractAISection(rewrite, "FOCUS KEYPHRASE")
+	seoSlug := extractAISection(rewrite, "SEO SLUG")
+	newContent := extractAISection(rewrite, "ISI")
 
-	newTitle := title
-	newContent := rewrite
-
-	if len(matches) >= 3 {
-		if parsedTitle := strings.TrimSpace(matches[1]); len(parsedTitle) >= 10 {
-			newTitle = parsedTitle
-		}
-
-		if parsedContent := strings.TrimSpace(matches[2]); parsedContent != "" {
-			newContent = parsedContent
-		}
+	// Validasi format respons AI.
+	if newTitle == "" || newContent == "" {
+		return fmt.Errorf("format respons AI tidak sesuai: bagian JUDUL atau ISI tidak ditemukan")
 	}
 
-	newContent = regexp.MustCompile(`(?im)^JUDUL\s*:.*$`).ReplaceAllString(newContent, "")
-	newContent = regexp.MustCompile(`(?im)^ISI\s*:.*$`).ReplaceAllString(newContent, "")
+	if len(newTitle) < 10 {
+		return fmt.Errorf("judul hasil AI terlalu pendek")
+	}
+
+	// Fallback SEO title jika AI tidak menghasilkannya.
+	if seoTitle == "" {
+		seoTitle = newTitle
+	}
+
+	fmt.Println("SEO TITLE:", seoTitle)
+	fmt.Println("FOCUS KEYPHRASE:", focusKeyphrase)
+	fmt.Println("SEO SLUG:", seoSlug)
+
 	newContent = strings.TrimSpace(newContent)
 
 	htmlContent := newContent
@@ -172,6 +199,26 @@ func GenerateManualWordPressDraft() error {
 	draft.WriteString("JUDUL ARTIKEL\n")
 	draft.WriteString("========================================\n")
 	draft.WriteString(newTitle + "\n\n")
+
+	draft.WriteString("========================================\n")
+	draft.WriteString("SEO TITLE\n")
+	draft.WriteString("========================================\n")
+	draft.WriteString(seoTitle + "\n\n")
+
+	draft.WriteString("========================================\n")
+	draft.WriteString("META DESCRIPTION\n")
+	draft.WriteString("========================================\n")
+	draft.WriteString(metaDescription + "\n\n")
+
+	draft.WriteString("========================================\n")
+	draft.WriteString("FOCUS KEYPHRASE\n")
+	draft.WriteString("========================================\n")
+	draft.WriteString(focusKeyphrase + "\n\n")
+
+	draft.WriteString("========================================\n")
+	draft.WriteString("SEO SLUG\n")
+	draft.WriteString("========================================\n")
+	draft.WriteString(seoSlug + "\n\n")
 
 	draft.WriteString("========================================\n")
 	draft.WriteString("LINK GAMBAR\n")
@@ -226,6 +273,10 @@ func GenerateManualWordPressDraft() error {
 	fmt.Println("--------------------------------")
 	fmt.Println("DRAFT BERHASIL DIBUAT")
 	fmt.Println("JUDUL:", newTitle)
+	fmt.Println("SEO TITLE:", seoTitle)
+	fmt.Println("META DESCRIPTION:", metaDescription)
+	fmt.Println("FOCUS KEYPHRASE:", focusKeyphrase)
+	fmt.Println("SEO SLUG:", seoSlug)
 	fmt.Println("GAMBAR:", image)
 	fmt.Println("SUMBER:", item.Link)
 	fmt.Println("FILE: wordpress-draft.txt")
