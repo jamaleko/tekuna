@@ -154,6 +154,8 @@ func GenerateManualWordPressDraft() error {
 	if err != nil {
 		return fmt.Errorf("gagal mengambil artikel: %w", err)
 	}
+	// Bersihkan parameter URL gambar
+image = strings.Split(image, "?")[0]
 
 	if len(content) < 500 {
 		return fmt.Errorf("konten artikel terlalu pendek")
