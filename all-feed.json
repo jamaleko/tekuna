@@ -1,60 +1,102 @@
 {
-  "generated_at": "2026-12-15T14:58:09Z",
-  "total": 9,
-  "new": 1,
+  "generated_at": "2026-12-18T09:59:50Z",
+  "total": 16,
+  "new": 8,
   "used": 8,
   "results": [
     {
-      "title": "Judul dari URL: puncak hujan meteor geminid 13 14 desember 2026 bisa muncul 150 meteor per",
-      "link": "https://www.kompas.com/sains/read/2026/12/06/185427223/puncak-hujan-meteor-geminid-13-14-desember-2026-bisa-muncul-150-meteor-per",
-      "used": true,
-      "status": "pernah diproses"
-    },
-    {
-      "title": "Judul dari URL: evolusi sepatu lari mengenal teknologi di adidas evo sl 2",
-      "link": "https://www.kompas.com/sains/read/2026/12/03/214828823/evolusi-sepatu-lari-mengenal-teknologi-di-adidas-evo-sl-2",
-      "used": true,
-      "status": "pernah diproses"
-    },
-    {
-      "title": "Judul dari URL: menelepon di tengah bising tapi suara tetap jernih apa rahasianya",
-      "link": "https://www.kompas.com/sains/read/2026/11/25/151008223/menelepon-di-tengah-bising-tapi-suara-tetap-jernih-apa-rahasianya",
-      "used": true,
-      "status": "pernah diproses"
-    },
-    {
-      "title": "Roket Terkuat Dunia SpaceX Bersiap untuk Peluncuran Bersejarah",
-      "link": "https://inet.detik.com/science/d-8799221/roket-terkuat-dunia-spacex-bersiap-untuk-peluncuran-bersejarah",
+      "title": "Judul dari URL: setelah el nino datanglah la nina bmkg ungkap dampaknya ke ri",
+      "link": "https://www.kompas.com/sains/read/2026/12/18/130000123/setelah-el-nino-datanglah-la-nina-bmkg-ungkap-dampaknya-ke-ri",
       "used": false,
       "status": "baru"
     },
     {
-      "title": "Ilmuwan Ungkap Rahasia Baru Tardigrada, Hewan Terkuat di Bumi",
-      "link": "https://inet.detik.com/science/d-8796922/ilmuwan-ungkap-rahasia-baru-tardigrada-hewan-terkuat-di-bumi",
+      "title": "Puluhan Tahun Disimpan, Batu Ini Ternyata Harta Karun Tata Surya",
+      "link": "https://inet.detik.com/science/d-8803677/puluhan-tahun-disimpan-batu-ini-ternyata-harta-karun-tata-surya",
+      "used": false,
+      "status": "baru"
+    },
+    {
+      "title": "Kisah Pohon Paling Kesepian di Dunia, Bertahan 300 Tahun di Sahara",
+      "link": "https://inet.detik.com/science/d-8803215/kisah-pohon-paling-kesepian-di-dunia-bertahan-300-tahun-di-sahara",
+      "used": false,
+      "status": "baru"
+    },
+    {
+      "title": "BRIN Siapkan Satelit NEO-1 Meluncur 2027, Bawa Kamera Resolusi 5 Meter",
+      "link": "https://inet.detik.com/science/d-8803181/brin-siapkan-satelit-neo-1-meluncur-2027-bawa-kamera-resolusi-5-meter",
+      "used": false,
+      "status": "baru"
+    },
+    {
+      "title": "Kapal Harta Karun Penuh Emas Ditemukan Tersembunyi di Balik Gurun",
+      "link": "https://inet.detik.com/science/d-8802635/kapal-harta-karun-penuh-emas-ditemukan-tersembunyi-di-balik-gurun",
+      "used": false,
+      "status": "baru"
+    },
+    {
+      "title": "Game GTA 6 Bikin Orang Jadi Kriminal? Ini Hasil Studi Ilmiah",
+      "link": "https://inet.detik.com/science/d-8802454/game-gta-6-bikin-orang-jadi-kriminal-ini-hasil-studi-ilmiah",
       "used": true,
       "status": "pernah diproses"
     },
     {
-      "title": "Anggaran NASA Dipangkas Trump, Dampaknya Bikin Ngeri",
-      "link": "https://inet.detik.com/science/d-8795984/anggaran-nasa-dipangkas-trump-dampaknya-bikin-ngeri",
+      "title": "China Bangun Pulau Buatan Raksasa, Cara dan Dampaknya Jadi Sorotan",
+      "link": "https://inet.detik.com/science/d-8802404/china-bangun-pulau-buatan-raksasa-cara-dan-dampaknya-jadi-sorotan",
+      "used": false,
+      "status": "baru"
+    },
+    {
+      "title": "NASA Mau Terbangkan Stroberi, Kemangi, dan Mentimun ke Mars, Buat Apa Ya?",
+      "link": "https://inet.detik.com/science/d-8801325/nasa-mau-terbangkan-stroberi-kemangi-dan-mentimun-ke-mars-buat-apa-ya",
       "used": true,
       "status": "pernah diproses"
     },
     {
-      "title": "Biji Pohonnya Pernah Mengorbit Bulan, Kini Tumbuh Berkembang di Bumi",
-      "link": "https://inet.detik.com/science/d-8796764/biji-pohonnya-pernah-mengorbit-bulan-kini-tumbuh-berkembang-di-bumi",
+      "title": "Bukan Mistis, Tebing Bengkulu Bisa Berubah atau Hilang Akibat Longsor",
+      "link": "https://inet.detik.com/science/d-8801412/bukan-mistis-tebing-bengkulu-bisa-berubah-atau-hilang-akibat-longsor",
       "used": true,
       "status": "pernah diproses"
     },
     {
-      "title": "Kuda Nil Sebrangi Lautan hingga ke Madagaskar, Ilmuwan Masih Bingung",
-      "link": "https://inet.detik.com/science/d-8795820/kuda-nil-sebrangi-lautan-hingga-ke-madagaskar-ilmuwan-masih-bingung",
+      "title": "Batuan di Tebing Bengkulu Mungkin Simpan Jejak Purba, Seberapa Tua?",
+      "link": "https://inet.detik.com/science/d-8801411/batuan-di-tebing-bengkulu-mungkin-simpan-jejak-purba-seberapa-tua",
+      "used": false,
+      "status": "baru"
+    },
+    {
+      "title": "Longsor Singkap 'Harta Karun' Geologi Tersembunyi di Tebing Bengkulu",
+      "link": "https://inet.detik.com/science/d-8800841/longsor-singkap-harta-karun-geologi-tersembunyi-di-tebing-bengkulu",
       "used": true,
       "status": "pernah diproses"
     },
     {
-      "title": "50.000 Cermin Raksasa Mau Dikirim ke Antariksa, Ilmuwan Teriak",
-      "link": "https://inet.detik.com/science/d-8795733/50-000-cermin-raksasa-mau-dikirim-ke-antariksa-ilmuwan-teriak",
+      "title": "Laophis, Ular Berbisa Terbesar Sepanjang Sejarah",
+      "link": "https://inet.detik.com/science/d-8800768/laophis-ular-berbisa-terbesar-sepanjang-sejarah",
+      "used": true,
+      "status": "pernah diproses"
+    },
+    {
+      "title": "Viral Tebing di Bengkulu Mirip Bangunan Kuno, Ini Penjelasan Ahli ITB",
+      "link": "https://inet.detik.com/science/d-8800561/viral-tebing-di-bengkulu-mirip-bangunan-kuno-ini-penjelasan-ahli-itb",
+      "used": false,
+      "status": "baru"
+    },
+    {
+      "title": "Mineral Terlangka di Dunia, Hanya Ada Satu Spesimen di Myanmar",
+      "link": "https://inet.detik.com/science/d-8797112/mineral-terlangka-di-dunia-hanya-ada-satu-spesimen-di-myanmar",
+      "used": true,
+      "status": "pernah diproses"
+    },
+    {
+      "title": "Mengapa Ada Fenomena Hujan di Satu Tempat tapi Wilayah Sebelahnya Kering?",
+      "link": "https://inet.detik.com/science/d-8800060/mengapa-ada-fenomena-hujan-di-satu-tempat-tapi-wilayah-sebelahnya-kering",
+      "used": true,
+      "status": "pernah diproses"
+    },
+    {
+      "title": "Ilmuwan Temukan Dunia Tersembunyi di Dasar Samudra Pasifik",
+      "link": "https://inet.detik.com/science/d-8799788/ilmuwan-temukan-dunia-tersembunyi-di-dasar-samudra-pasifik",
       "used": true,
       "status": "pernah diproses"
     }
