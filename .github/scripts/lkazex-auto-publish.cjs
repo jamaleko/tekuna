@@ -115,25 +115,50 @@ const { chromium } = require('playwright');
         timeout: 60000
       });
 
-      // 8. Tunggu tombol Update
-      const classicUpdate = page.locator('#publish');
+      
+      // 8. Tunggu editor WordPress siap
+      console.log('Menunggu editor WordPress...');
 
-      if (await classicUpdate.isVisible().catch(() => false)) {
-        await classicUpdate.click();
-      } else {
-        const blockUpdate = page.getByRole('button', {
-          name: /^Update$/
-        }).last();
+      await page.locator('#editor').waitFor({
+        state: 'visible',
+        timeout: 60000
+      });
 
-        await blockUpdate.waitFor({
-          state: 'visible',
-          timeout: 60000
-        });
+      // Cari tombol Update / Perbarui Gutenberg
+      const updateButton = page.locator(
+        'button.editor-post-publish-button, button.editor-post-publish-button__button'
+      ).first();
 
-        await blockUpdate.click();
-      }
+      await updateButton.waitFor({
+        state: 'visible',
+        timeout: 60000
+      });
 
-      console.log('Menyimpan ulang artikel...');
+      console.log('Tombol Update ditemukan.');
+
+      await updateButton.click();
+
+      // 9. Tunggu penyimpanan selesai
+      console.log('Menunggu artikel selesai diperbarui...');
+
+      await page.waitForTimeout(5000);
+
+      await page.waitForFunction(() => {
+        const notices = document.querySelectorAll(
+          '.components-snackbar__content, .components-notice__content'
+        );
+
+        return Array.from(notices).some(el =>
+          /updated|published|berhasil diperbarui|telah diperbarui/i.test(
+            el.innerText
+          )
+        );
+      }, null, {
+        timeout: 60000
+      });
+
+      console.log('Artikel berhasil disimpan ulang.');
+
 
       // 9. Tunggu konfirmasi penyimpanan
       await page.waitForFunction(() => {
