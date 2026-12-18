@@ -1,28 +1,28 @@
+
 package main
 
 import (
- "context"
- "regexp"
- "strings"
- 
- "os"
+	"context"
+	"os"
+	"regexp"
+	"strings"
 
- openai "github.com/sashabaranov/go-openai"
- "golang.org/x/text/unicode/norm"
+	openai "github.com/sashabaranov/go-openai"
+	"golang.org/x/text/unicode/norm"
 )
 
 func GenerateAIArticle(source string) (string, error) {
 
- config :=
-  openai.DefaultConfig(os.Getenv("GROQ_API_KEY"))
+	config :=
+		openai.DefaultConfig(os.Getenv("GROQ_API_KEY"))
 
- config.BaseURL =
-  "https://api.groq.com/openai/v1"
+	config.BaseURL =
+		"https://api.groq.com/openai/v1"
 
- client :=
-  openai.NewClientWithConfig(config)
+	client :=
+		openai.NewClientWithConfig(config)
 
- systemPrompt := `
+	systemPrompt := `
 Kamu adalah penulis blog teknologi Indonesia.
 
 Tugas:
@@ -32,6 +32,18 @@ OUTPUT WAJIB:
 
 JUDUL:
 [judul baru]
+
+SEO TITLE:
+[judul SEO]
+
+META DESCRIPTION:
+[deskripsi meta]
+
+FOCUS KEYPHRASE:
+[keyword utama]
+
+SEO SLUG:
+[slug URL]
 
 ISI:
 [isi artikel HTML]
@@ -45,9 +57,25 @@ JUDUL:
 - Kata pertama di baris pertama WAJIB "JUDUL:"
 - Setelah judul selesai, WAJIB ada:
 
+SEO TITLE:
+
+- Setelah SEO TITLE, WAJIB ada:
+
+META DESCRIPTION:
+
+- Setelah META DESCRIPTION, WAJIB ada:
+
+FOCUS KEYPHRASE:
+
+- Setelah FOCUS KEYPHRASE, WAJIB ada:
+
+SEO SLUG:
+
+- Setelah SEO SLUG, WAJIB ada:
+
 ISI:
 
-- Kata "JUDUL:" dan "ISI:" tidak boleh diubah, dihilangkan, diterjemahkan, atau diganti
+- Kata "JUDUL:", "SEO TITLE:", "META DESCRIPTION:", "FOCUS KEYPHRASE:", "SEO SLUG:", dan "ISI:" tidak boleh diubah, dihilangkan, diterjemahkan, atau diganti
 - Jika output tidak diawali "JUDUL:" maka output dianggap TIDAK VALID
 - Semua jenis tanda kutip wajib dipertahankan:
   - "..."
@@ -60,6 +88,10 @@ ISI:
 - Bahasa Indonesia
 - Output hanya boleh berisi format:
   JUDUL:
+  SEO TITLE:
+  META DESCRIPTION:
+  FOCUS KEYPHRASE:
+  SEO SLUG:
   ISI:
 
 ATURAN SEO:
@@ -68,6 +100,16 @@ ATURAN SEO:
   - judul
   - kalimat pertama
 - Kalimat pertama maksimal 120 karakter dan menarik
+
+SEO METADATA:
+- Tentukan SEO title yang relevan dengan artikel.
+- SEO title idealnya maksimal 60 karakter.
+- Buat meta description yang menarik dan menggambarkan isi artikel.
+- Meta description idealnya 140-160 karakter.
+- Tentukan focus keyphrase yang paling relevan.
+- Buat SEO slug yang singkat, huruf kecil, dan menggunakan tanda hubung.
+- SEO slug hanya boleh berisi huruf kecil, angka, dan tanda hubung.
+- Focus keyphrase harus muncul secara alami dalam judul dan kalimat pertama.
 
 GAYA PENULISAN:
 - Semi formal
@@ -102,51 +144,61 @@ Gunakan struktur HTML seperti:
 <p>Isi paragraf</p>
 `
 
- userPrompt :=
-  "Pahami artikel berikut lalu rewrite:\n\n" +
-   source
+	userPrompt :=
+		"Pahami artikel berikut lalu rewrite:\n\n" +
+			source
 
- resp, err := client.CreateChatCompletion(
-  context.Background(),
-  openai.ChatCompletionRequest{
+	resp, err := client.CreateChatCompletion(
+		context.Background(),
+		openai.ChatCompletionRequest{
 
-   //Model: "llama-3.3-70b-versatile",
-  Model: "openai/gpt-oss-120b",
-   Messages: []openai.ChatCompletionMessage{
+			//Model: "llama-3.3-70b-versatile",
+			Model: "openai/gpt-oss-120b",
 
-    {
-     Role: "system",
+			Messages: []openai.ChatCompletionMessage{
 
-     Content: systemPrompt,
-    },
+				{
+					Role: "system",
 
-    {
-     Role: "user",
+					Content: systemPrompt,
+				},
 
-     Content: userPrompt,
-    },
-   },
+				{
+					Role: "user",
 
-   Temperature: 0.3,
-  },
- )
+					Content: userPrompt,
+				},
+			},
 
- if err != nil {
-  return "", err
- }
-result :=
-  resp.Choices[0].Message.Content
-  result = norm.NFC.String(result)
-  // hapus karakter rusak
-  result = strings.ReplaceAll(result, "??", "")
-  result = strings.ReplaceAll(result, "�", "")
-  // hapus TAB
-result = strings.ReplaceAll(result, "\t", " ")
+			Temperature: 0.3,
+		},
+	)
 
-// fix enter windows
-result = strings.ReplaceAll(result, "\r", "")
+	if err != nil {
+		return "", err
+	}
 
-// ubah list bernomor menjadi bullet sederhana
-result = regexp.MustCompile(`(?m)^\s*(\d+)\.\s+`).ReplaceAllString(result, "- ")
- return result, nil
+	if len(resp.Choices) == 0 {
+		return "", fmt.Errorf("AI tidak menghasilkan artikel")
+	}
+
+	result :=
+		resp.Choices[0].Message.Content
+
+	result = norm.NFC.String(result)
+
+	// hapus karakter rusak
+	result = strings.ReplaceAll(result, "??", "")
+	result = strings.ReplaceAll(result, "�", "")
+
+	// hapus TAB
+	result = strings.ReplaceAll(result, "\t", " ")
+
+	// fix enter windows
+	result = strings.ReplaceAll(result, "\r", "")
+
+	// ubah list bernomor menjadi bullet sederhana
+	result = regexp.MustCompile(`(?m)^\s*(\d+)\.\s+`).ReplaceAllString(result, "- ")
+
+	return result, nil
 }
