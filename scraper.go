@@ -157,8 +157,18 @@ func ScrapeArticle(url string) (string, string, string, error) {
 	).Attr("content")
 
 	if exists {
-		image = ogImage
-	}
+    image = ogImage
+
+    // Khusus gambar Kompas: ambil URL asli tanpa crop dan watermark.
+    if strings.Contains(image, "asset.kompas.com/crops/") {
+        if idx := strings.Index(image, "/data/photo/"); idx != -1 {
+            image = "https://asset.kompas.com" + image[idx:]
+        }
+    }
+
+    // Bersihkan parameter URL gambar.
+    image = strings.Split(image, "?")[0]
+}
 
 	// =========================
 	// DEBUG FALLBACK
