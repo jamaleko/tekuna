@@ -6,7 +6,8 @@ import (
 	"os"
 	"regexp"
 	"strings"
-
+	"fmt"
+	
 	openai "github.com/sashabaranov/go-openai"
 	"golang.org/x/text/unicode/norm"
 )
