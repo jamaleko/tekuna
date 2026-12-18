@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-18T09:59:50Z",
-  "total": 16,
-  "new": 8,
-  "used": 8,
+  "generated_at": "2026-12-18T11:31:04Z",
+  "total": 15,
+  "new": 3,
+  "used": 12,
   "results": [
     {
       "title": "Judul dari URL: setelah el nino datanglah la nina bmkg ungkap dampaknya ke ri",
@@ -19,20 +19,20 @@
     {
       "title": "Kisah Pohon Paling Kesepian di Dunia, Bertahan 300 Tahun di Sahara",
       "link": "https://inet.detik.com/science/d-8803215/kisah-pohon-paling-kesepian-di-dunia-bertahan-300-tahun-di-sahara",
-      "used": false,
-      "status": "baru"
+      "used": true,
+      "status": "pernah diproses"
     },
     {
       "title": "BRIN Siapkan Satelit NEO-1 Meluncur 2027, Bawa Kamera Resolusi 5 Meter",
       "link": "https://inet.detik.com/science/d-8803181/brin-siapkan-satelit-neo-1-meluncur-2027-bawa-kamera-resolusi-5-meter",
-      "used": false,
-      "status": "baru"
+      "used": true,
+      "status": "pernah diproses"
     },
     {
       "title": "Kapal Harta Karun Penuh Emas Ditemukan Tersembunyi di Balik Gurun",
       "link": "https://inet.detik.com/science/d-8802635/kapal-harta-karun-penuh-emas-ditemukan-tersembunyi-di-balik-gurun",
-      "used": false,
-      "status": "baru"
+      "used": true,
+      "status": "pernah diproses"
     },
     {
       "title": "Game GTA 6 Bikin Orang Jadi Kriminal? Ini Hasil Studi Ilmiah",
@@ -43,8 +43,8 @@
     {
       "title": "China Bangun Pulau Buatan Raksasa, Cara dan Dampaknya Jadi Sorotan",
       "link": "https://inet.detik.com/science/d-8802404/china-bangun-pulau-buatan-raksasa-cara-dan-dampaknya-jadi-sorotan",
-      "used": false,
-      "status": "baru"
+      "used": true,
+      "status": "pernah diproses"
     },
     {
       "title": "NASA Mau Terbangkan Stroberi, Kemangi, dan Mentimun ke Mars, Buat Apa Ya?",
@@ -61,8 +61,8 @@
     {
       "title": "Batuan di Tebing Bengkulu Mungkin Simpan Jejak Purba, Seberapa Tua?",
       "link": "https://inet.detik.com/science/d-8801411/batuan-di-tebing-bengkulu-mungkin-simpan-jejak-purba-seberapa-tua",
-      "used": false,
-      "status": "baru"
+      "used": true,
+      "status": "pernah diproses"
     },
     {
       "title": "Longsor Singkap 'Harta Karun' Geologi Tersembunyi di Tebing Bengkulu",
@@ -91,12 +91,6 @@
     {
       "title": "Mengapa Ada Fenomena Hujan di Satu Tempat tapi Wilayah Sebelahnya Kering?",
       "link": "https://inet.detik.com/science/d-8800060/mengapa-ada-fenomena-hujan-di-satu-tempat-tapi-wilayah-sebelahnya-kering",
-      "used": true,
-      "status": "pernah diproses"
-    },
-    {
-      "title": "Ilmuwan Temukan Dunia Tersembunyi di Dasar Samudra Pasifik",
-      "link": "https://inet.detik.com/science/d-8799788/ilmuwan-temukan-dunia-tersembunyi-di-dasar-samudra-pasifik",
       "used": true,
       "status": "pernah diproses"
     }
