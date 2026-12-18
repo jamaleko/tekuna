@@ -115,7 +115,6 @@ const { chromium } = require('playwright');
         timeout: 60000
       });
 
-      
       // 8. Tunggu editor WordPress siap
       console.log('Menunggu editor WordPress...');
 
@@ -124,7 +123,30 @@ const { chromium } = require('playwright');
         timeout: 60000
       });
 
-      // Cari tombol Update / Perbarui Gutenberg
+      // 9. Tunggu panel Yoast SEO
+      console.log('Menunggu panel Yoast SEO...');
+
+      const yoastPanel = page.locator(
+        '#yoast-seo-metabox, .yoast'
+      ).first();
+
+      await yoastPanel.waitFor({
+        state: 'visible',
+        timeout: 60000
+      });
+
+      // Gulir ke panel Yoast
+      await yoastPanel.scrollIntoViewIfNeeded();
+
+      // Tunggu JavaScript Yoast memproses halaman
+      await page.waitForTimeout(10000);
+
+      console.log('Panel Yoast selesai dimuat.');
+
+      // 10. Kembali ke bagian atas editor
+      await page.locator('#editor').scrollIntoViewIfNeeded();
+
+      // Cari tombol Update Gutenberg
       const updateButton = page.locator(
         'button.editor-post-publish-button, button.editor-post-publish-button__button'
       ).first();
@@ -138,10 +160,8 @@ const { chromium } = require('playwright');
 
       await updateButton.click();
 
-      // 9. Tunggu penyimpanan selesai
+      // 11. Tunggu penyimpanan selesai
       console.log('Menunggu artikel selesai diperbarui...');
-
-      await page.waitForTimeout(5000);
 
       await page.waitForFunction(() => {
         const notices = document.querySelectorAll(
@@ -152,22 +172,6 @@ const { chromium } = require('playwright');
           /updated|published|berhasil diperbarui|telah diperbarui/i.test(
             el.innerText
           )
-        );
-      }, null, {
-        timeout: 60000
-      });
-
-      console.log('Artikel berhasil disimpan ulang.');
-
-
-      // 9. Tunggu konfirmasi penyimpanan
-      await page.waitForFunction(() => {
-        const text = document.body.innerText;
-
-        return (
-          /post updated/i.test(text) ||
-          /artikel telah diperbarui/i.test(text) ||
-          /berhasil diperbarui/i.test(text)
         );
       }, null, {
         timeout: 60000
