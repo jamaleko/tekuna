@@ -12,22 +12,47 @@ const usedArticlesFile = "used_articles.txt"
 
 // Mengambil satu bagian dari respons AI berdasarkan label.
 func extractAISection(content, label string) string {
-	labels := `JUDUL|SEO TITLE|META DESCRIPTION|FOCUS KEYPHRASE|SEO SLUG|ISI`
+	lines := strings.Split(content, "\n")
 
-	pattern := `(?is)(?:^|\n)\s*` +
-		regexp.QuoteMeta(label) +
-		`\s*:\s*(.*?)(?=\n\s*(?:` +
-		labels +
-		`)\s*:|\z)`
+	var result []string
+	capturing := false
 
-	re := regexp.MustCompile(pattern)
-	matches := re.FindStringSubmatch(content)
-
-	if len(matches) < 2 {
-		return ""
+	labels := map[string]bool{
+		"JUDUL":             true,
+		"SEO TITLE":         true,
+		"META DESCRIPTION":  true,
+		"FOCUS KEYPHRASE":   true,
+		"SEO SLUG":          true,
+		"ISI":               true,
 	}
 
-	return strings.TrimSpace(matches[1])
+	for _, line := range lines {
+		trimmed := strings.TrimSpace(line)
+		upper := strings.ToUpper(trimmed)
+
+		if strings.HasSuffix(upper, ":") {
+			currentLabel := strings.TrimSpace(
+				strings.TrimSuffix(upper, ":"),
+			)
+
+			if labels[currentLabel] {
+				if capturing {
+					break
+				}
+
+				if currentLabel == strings.ToUpper(label) {
+					capturing = true
+					continue
+				}
+			}
+		}
+
+		if capturing {
+			result = append(result, line)
+		}
+	}
+
+	return strings.TrimSpace(strings.Join(result, "\n"))
 }
 
 func loadUsedArticles() (map[string]bool, error) {
