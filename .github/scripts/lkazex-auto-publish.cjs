@@ -78,13 +78,87 @@ const { chromium } = require('playwright');
 
     if (
       /artikel berhasil diterbitkan/i.test(result) ||
-      /artikel terbit, tetapi gambar gagal diunduh/i.test(result) ||
-      /sumber artikel sudah pernah diterbitkan/i.test(result)
+      /artikel terbit, tetapi gambar gagal diunduh/i.test(result)
     ) {
-      console.log('Proses WordPress selesai.');
+      console.log('Artikel berhasil diterbitkan.');
+
+      // 6. Ambil tautan Edit Artikel
+      const editLink = status.locator('a').filter({
+        hasText: /edit artikel/i
+      }).first();
+
+      await editLink.waitFor({
+        state: 'visible',
+        timeout: 15000
+      });
+
+      const editUrl = await editLink.getAttribute('href');
+
+      if (!editUrl) {
+        throw new Error('Tautan Edit Artikel tidak ditemukan.');
+      }
+
+      const parsedUrl = new URL(editUrl, page.url());
+
+      if (
+        parsedUrl.origin !== 'https://lkazex.web.id' ||
+        !parsedUrl.pathname.includes('/wp-admin/')
+      ) {
+        throw new Error('URL Edit Artikel tidak valid.');
+      }
+
+      // 7. Buka halaman edit artikel
+      console.log('Membuka halaman edit artikel...');
+
+      await page.goto(parsedUrl.href, {
+        waitUntil: 'domcontentloaded',
+        timeout: 60000
+      });
+
+      // 8. Tunggu tombol Update
+      const classicUpdate = page.locator('#publish');
+
+      if (await classicUpdate.isVisible().catch(() => false)) {
+        await classicUpdate.click();
+      } else {
+        const blockUpdate = page.getByRole('button', {
+          name: /^Update$/
+        }).last();
+
+        await blockUpdate.waitFor({
+          state: 'visible',
+          timeout: 60000
+        });
+
+        await blockUpdate.click();
+      }
+
+      console.log('Menyimpan ulang artikel...');
+
+      // 9. Tunggu konfirmasi penyimpanan
+      await page.waitForFunction(() => {
+        const text = document.body.innerText;
+
+        return (
+          /post updated/i.test(text) ||
+          /artikel telah diperbarui/i.test(text) ||
+          /berhasil diperbarui/i.test(text)
+        );
+      }, null, {
+        timeout: 60000
+      });
+
+      console.log('Artikel berhasil disimpan ulang.');
+      console.log('Proses pembaruan Yoast selesai.');
+
+    } else if (/sumber artikel sudah pernah diterbitkan/i.test(result)) {
+      console.log('Artikel duplikat. Tidak perlu menyimpan ulang.');
+
     } else {
       throw new Error(result);
     }
+
+    console.log('Proses WordPress selesai.');
 
   } catch (error) {
     console.error('AUTO PUBLISH GAGAL:', error);
