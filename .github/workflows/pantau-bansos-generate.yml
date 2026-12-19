@@ -1,0 +1,59 @@
+name: Pantau Bansos Generate
+
+on:
+  workflow_dispatch:
+    inputs:
+      keyword:
+        description: Keyword Pantau Bansos yang akan dibuat artikelnya
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pantau-bansos-generate
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Generate Pantau Bansos Article
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PANTAU_BANSOS_KEYWORD: ${{ inputs.keyword }}
+        run: |
+          sed -i 's/func main()/func oldMain()/g' main.go
+          cat > runner.go <<'EOF'
+          package main
+
+          import (
+            "log"
+            "os"
+          )
+
+          func main() {
+            if err := GeneratePantauBansosDraft(os.Getenv("PANTAU_BANSOS_KEYWORD")); err != nil {
+              log.Fatal(err)
+            }
+          }
+          EOF
+          go run .
+
+      - name: Commit Generated TXT
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pantau-bansos-draft.txt
+          git commit -m "Generate Pantau Bansos article draft" || echo "Tidak ada perubahan untuk disimpan."
+          git push
