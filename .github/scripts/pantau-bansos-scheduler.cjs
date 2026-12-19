@@ -1,4 +1,3 @@
-
 const { chromium } = require('playwright');
 
 (async () => {
@@ -71,7 +70,7 @@ const { chromium } = require('playwright');
       polling: 3000
     });
 
-    // 5. Baca hasil dan ambil URL edit SEGERA
+    // 5. Baca hasil penerbitan
     const result = await status.innerText();
 
     console.log('HASIL AKHIR:', result);
@@ -82,41 +81,72 @@ const { chromium } = require('playwright');
 
     console.log('Artikel berhasil diterbitkan.');
 
-    const editLink = status.locator('a').filter({
-      hasText: /edit artikel/i
-    }).first();
+    // Ambil URL artikel dari hasil status
+    const articleMatch = result.match(
+      /https:\/\/lkazex\.web\.id\/[^\s<>"']+/i
+    );
 
-    await editLink.waitFor({
-      state: 'attached',
-      timeout: 15000
-    });
-
-    const editUrl = await editLink.getAttribute('href');
-
-    if (!editUrl) {
-      throw new Error('Tautan Edit Artikel tidak ditemukan.');
+    if (!articleMatch) {
+      throw new Error('URL artikel tidak ditemukan dalam hasil penerbitan.');
     }
 
-    const parsedUrl = new URL(editUrl, page.url());
+    const articleUrl = articleMatch[0].replace(/[),.;]+$/, '');
 
-    if (
-      parsedUrl.origin !== 'https://lkazex.web.id' ||
-      !parsedUrl.pathname.includes('/wp-admin/')
-    ) {
-      throw new Error('URL Edit Artikel tidak valid.');
+    console.log('URL artikel:', articleUrl);
+
+    // Ambil slug artikel
+    const articlePath = new URL(articleUrl).pathname;
+    const slug = articlePath.split('/').filter(Boolean).pop();
+
+    if (!slug) {
+      throw new Error('Slug artikel tidak ditemukan.');
     }
 
-    console.log('URL edit artikel berhasil diambil.');
+    // 6. Cari ID artikel melalui WordPress REST API
+    console.log('Mencari ID artikel melalui REST API...');
 
-    // 6. Buka halaman edit artikel
+    const apiUrl =
+      'https://lkazex.web.id/wp-json/wp/v2/posts?slug=' +
+      encodeURIComponent(slug) +
+      '&_fields=id,link';
+
+    const apiResponse = await page.request.get(apiUrl);
+
+    if (!apiResponse.ok()) {
+      throw new Error(
+        'REST API gagal: HTTP ' + apiResponse.status()
+      );
+    }
+
+    const posts = await apiResponse.json();
+
+    if (!Array.isArray(posts) || posts.length === 0) {
+      throw new Error('Artikel tidak ditemukan melalui REST API.');
+    }
+
+    const postId = posts[0].id;
+
+    if (!postId) {
+      throw new Error('ID artikel tidak ditemukan.');
+    }
+
+    const editUrl =
+      'https://lkazex.web.id/wp-admin/post.php?post=' +
+      postId +
+      '&action=edit';
+
+    console.log('ID artikel:', postId);
+    console.log('URL edit artikel:', editUrl);
+
+    // 7. Buka halaman edit artikel
     console.log('Membuka halaman edit artikel...');
 
-    await page.goto(parsedUrl.href, {
+    await page.goto(editUrl, {
       waitUntil: 'domcontentloaded',
       timeout: 60000
     });
 
-    // 7. Tunggu editor WordPress siap
+    // 8. Tunggu editor WordPress siap
     console.log('Menunggu editor WordPress...');
 
     await page.locator('#editor').waitFor({
@@ -124,7 +154,7 @@ const { chromium } = require('playwright');
       timeout: 60000
     });
 
-    // 8. Tunggu panel Yoast SEO
+    // 9. Tunggu panel Yoast SEO
     console.log('Menunggu panel Yoast SEO...');
 
     const yoastPanel = page.locator(
@@ -144,7 +174,7 @@ const { chromium } = require('playwright');
 
     console.log('Panel Yoast selesai dimuat.');
 
-    // 9. Kembali ke bagian atas editor
+    // 10. Kembali ke bagian atas editor
     await page.locator('#editor').scrollIntoViewIfNeeded();
 
     // Cari tombol Update Gutenberg
@@ -161,7 +191,7 @@ const { chromium } = require('playwright');
 
     await updateButton.click();
 
-    // 10. Tunggu penyimpanan selesai
+    // 11. Tunggu penyimpanan selesai
     console.log('Menunggu artikel selesai diperbarui...');
 
     await page.waitForFunction(() => {
