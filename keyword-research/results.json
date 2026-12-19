@@ -2,7 +2,7 @@
   "status": "completed",
   "source_file": "input.xlsx",
   "sheet": "Keyword Stats 2026-12-19 at 06_",
-  "generated_at": "2026-12-19T12:32:34Z",
+  "generated_at": "2026-12-19T12:52:25Z",
   "total_rows": 3282,
   "total_read": 3277,
   "relevant": 2220,
@@ -343,7 +343,7 @@
       "keyword": "cara cek bansos bpnt",
       "monthly_searches": 5000,
       "competition": "Rendah",
-      "category": "Cek Bansos",
+      "category": "BPNT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -575,7 +575,7 @@
       "keyword": "cek bansos pkh bpnt",
       "monthly_searches": 5000,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -863,7 +863,7 @@
       "keyword": "bantuan pkh bpnt",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "BPNT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -871,7 +871,7 @@
       "keyword": "bantuan pkh dan bpnt",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -895,7 +895,7 @@
       "keyword": "bedanya bpnt dan pkh",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "BPNT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -967,7 +967,7 @@
       "keyword": "bpnt dan pkh",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "BPNT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -991,7 +991,7 @@
       "keyword": "bpnt pkh",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "BPNT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -1207,7 +1207,7 @@
       "keyword": "cara cek penerima bantuan pkh",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -1231,7 +1231,7 @@
       "keyword": "cara cek pkh bpnt",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -1807,7 +1807,7 @@
       "keyword": "cek bansos bpnt kemensos go id",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "Cek Bansos",
+      "category": "BPNT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -1815,7 +1815,7 @@
       "keyword": "cek bansos bpnt pkh",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -1823,7 +1823,7 @@
       "keyword": "cek bansos bpnt sembako",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "Cek Bansos",
+      "category": "BPNT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -1839,7 +1839,7 @@
       "keyword": "cek bansos cair",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "Pencairan",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -2239,7 +2239,7 @@
       "keyword": "cek bansos pkh kemensos go id",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -2247,7 +2247,7 @@
       "keyword": "cek bansos pkh online",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -2255,7 +2255,7 @@
       "keyword": "cek bansos pkh tahap 3",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "Cek Bansos",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -2463,7 +2463,7 @@
       "keyword": "cek penerima bansos pkh",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "Cek Bansos",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -2503,7 +2503,7 @@
       "keyword": "cek pkh bpnt",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -2807,7 +2807,7 @@
       "keyword": "kepanjangan bpnt dan pkh",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -2871,7 +2871,7 @@
       "keyword": "link cek bansos pkh",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "Cek Bansos",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -2919,7 +2919,7 @@
       "keyword": "mengecek bansos pkh",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -3159,7 +3159,7 @@
       "keyword": "perbedaan pkh dan bpnt",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -3247,7 +3247,7 @@
       "keyword": "pkh dan bpnt",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -3255,7 +3255,7 @@
       "keyword": "pkh dan bpnt hari ini",
       "monthly_searches": 500,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "BPNT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -3567,7 +3567,7 @@
       "keyword": "aplikasi cek bansos pkh 2022",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -3895,7 +3895,7 @@
       "keyword": "bantuan bpnt dan pkh",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -4103,7 +4103,7 @@
       "keyword": "bantuan pkh dan bpnt 2022",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -4335,7 +4335,7 @@
       "keyword": "blt pbi jk",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "BLT",
+      "category": "PBI JKN",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -4343,7 +4343,7 @@
       "keyword": "blt pkh 2022",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "BLT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -4439,7 +4439,7 @@
       "keyword": "bpnt bst pkh pbi",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -4447,7 +4447,7 @@
       "keyword": "bpnt bst pkh pbi adalah",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PBI JKN",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -4655,7 +4655,7 @@
       "keyword": "bpnt non pkh",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -4799,7 +4799,7 @@
       "keyword": "bst pkh bpnt",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -5007,7 +5007,7 @@
       "keyword": "cara cek bansos blt 2022",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "BLT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -5015,7 +5015,7 @@
       "keyword": "cara cek bansos blt bbm",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "BLT",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -5031,7 +5031,7 @@
       "keyword": "cara cek bansos bpnt 2022",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "BPNT",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -5039,7 +5039,7 @@
       "keyword": "cara cek bansos bpnt 2022 lewat hp",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "BPNT",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -5103,7 +5103,7 @@
       "keyword": "cara cek bansos kemensos blt bbm",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "BLT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -5183,7 +5183,7 @@
       "keyword": "cara cek bansos pbi jk",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PBI JKN",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -5191,7 +5191,7 @@
       "keyword": "cara cek bansos pbi kis",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PBI JKN",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -5215,7 +5215,7 @@
       "keyword": "cara cek bansos pkh lewat hp 2022",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -5231,7 +5231,7 @@
       "keyword": "cara cek bansos pkh tahap 4",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -5295,7 +5295,7 @@
       "keyword": "cara cek bantuan sembako pkh",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "BPNT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -5639,7 +5639,7 @@
       "keyword": "cara cek penerima bansos pkh",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "Cek Bansos",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -5863,7 +5863,7 @@
       "keyword": "cara daftar bpnt pkh",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "BPNT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -7455,7 +7455,7 @@
       "keyword": "cek bansos bantuan pkh",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -7559,7 +7559,7 @@
       "keyword": "cek bansos blt bbm",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "BLT",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -7575,7 +7575,7 @@
       "keyword": "cek bansos blt bbm kemensos go id",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "BLT",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -7583,7 +7583,7 @@
       "keyword": "cek bansos blt dana desa",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "BLT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -7607,7 +7607,7 @@
       "keyword": "cek bansos blt minyak goreng",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "BLT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -7631,7 +7631,7 @@
       "keyword": "cek bansos bpjs pbi",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PBI JKN",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -7991,7 +7991,7 @@
       "keyword": "cek bansos kemensos blt",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "Cek Bansos",
+      "category": "BLT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -7999,7 +7999,7 @@
       "keyword": "cek bansos kemensos blt bbm",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "BLT",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8031,7 +8031,7 @@
       "keyword": "cek bansos kemensos bpnt 2022",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "BPNT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8183,7 +8183,7 @@
       "keyword": "cek bansos kemensos go id blt",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "Cek Bansos",
+      "category": "BLT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8199,7 +8199,7 @@
       "keyword": "cek bansos kemensos go id blt bbm subsidi",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "BLT",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8207,7 +8207,7 @@
       "keyword": "cek bansos kemensos go id blt bbm subsidi terbaru",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "BLT",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8223,7 +8223,7 @@
       "keyword": "cek bansos kemensos go id blt minyak goreng",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "BLT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8479,7 +8479,7 @@
       "keyword": "cek bansos kemensos go id pkh 2022",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "Cek Bansos",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8487,7 +8487,7 @@
       "keyword": "cek bansos kemensos go id pkh 2022 tahap 2",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8503,7 +8503,7 @@
       "keyword": "cek bansos kemensos go id pkh bulan agustus",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "Cek Bansos",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8511,7 +8511,7 @@
       "keyword": "cek bansos kemensos go id pkh bulan januari 2022",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8543,7 +8543,7 @@
       "keyword": "cek bansos kemensos go id pkh tahap 2",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "Cek Bansos",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8559,7 +8559,7 @@
       "keyword": "cek bansos kemensos go id pkh tahap 4",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "Cek Bansos",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8647,7 +8647,7 @@
       "keyword": "cek bansos kemensos pkh 2022",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8871,7 +8871,7 @@
       "keyword": "cek bansos non pkh",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8935,7 +8935,7 @@
       "keyword": "cek bansos penerima blt bbm",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "Cek Bansos",
+      "category": "BLT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8959,7 +8959,7 @@
       "keyword": "cek bansos pkh 2022",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8983,7 +8983,7 @@
       "keyword": "cek bansos pkh kemensos",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8991,7 +8991,7 @@
       "keyword": "cek bansos pkh tahap 2",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -8999,7 +8999,7 @@
       "keyword": "cek bansos pkh tahap 3 2022",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -9007,7 +9007,7 @@
       "keyword": "cek bansos pkh tahap 4 2022",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -9775,7 +9775,7 @@
       "keyword": "cek nama penerima bansos bpnt 2022",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "BPNT",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -9959,7 +9959,7 @@
       "keyword": "cek penerima bansos blt",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "BLT",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -9967,7 +9967,7 @@
       "keyword": "cek penerima bansos blt bbm subsidi",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "Cek Bansos",
+      "category": "BLT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -9999,7 +9999,7 @@
       "keyword": "cek penerima bansos pkh bpnt",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -10007,7 +10007,7 @@
       "keyword": "cek penerima bansos pkh tahap 2",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -10535,7 +10535,7 @@
       "keyword": "daftar bpnt dan pkh",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "BPNT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -10543,7 +10543,7 @@
       "keyword": "daftar bpnt dan pkh 2022",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -11023,7 +11023,7 @@
       "keyword": "dtks kemensos go id untuk cek bst bpnt dan pkh",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -11815,7 +11815,7 @@
       "keyword": "pencairan bansos pbi",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "Pencairan",
+      "category": "PBI JKN",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -12215,7 +12215,7 @@
       "keyword": "penerima bpnt dan pkh",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "PKH",
+      "category": "BPNT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -12503,7 +12503,7 @@
       "keyword": "penyebab bpnt pkh tidak cair",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -12543,7 +12543,7 @@
       "keyword": "perbedaan bantuan pkh dan bpnt",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -12799,7 +12799,7 @@
       "keyword": "pkh bpnt bst",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "PKH",
+      "category": "BPNT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -12943,7 +12943,7 @@
       "keyword": "pkh dan bpnt 2022",
       "monthly_searches": 50,
       "competition": "Tidak diketahui",
-      "category": "PKH",
+      "category": "BPNT",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -13511,7 +13511,7 @@
       "keyword": "singkatan dari bpnt bst pkh pbi",
       "monthly_searches": 50,
       "competition": "Rendah",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Kandidat",
       "reason": "Relevan dengan topik Pantau Bansos"
     },
@@ -21375,7 +21375,7 @@
       "keyword": "bantuan pkh bpnt 2022",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "BPNT",
+      "category": "PKH",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -21887,7 +21887,7 @@
       "keyword": "cara cek bansos blt minyak goreng",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "BLT",
+      "category": "Cek Bansos",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -21895,7 +21895,7 @@
       "keyword": "cara cek bansos pbi 2022",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "PBI JKN",
+      "category": "Cek Bansos",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -21903,7 +21903,7 @@
       "keyword": "cara cek bansos pkh 2022",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "PKH",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -22087,7 +22087,7 @@
       "keyword": "cara cek penerima bansos blt bbm",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "BLT",
+      "category": "Cek Bansos",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -22103,7 +22103,7 @@
       "keyword": "cara cek penerima bantuan blt bbm",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "BLT",
+      "category": "Cek Bansos",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -22719,7 +22719,7 @@
       "keyword": "cara pencairan bansos pbi 2022",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "PBI JKN",
+      "category": "Pencairan",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -22863,7 +22863,7 @@
       "keyword": "cek bansos blt subsidi bbm",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "BLT",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -22871,7 +22871,7 @@
       "keyword": "cek bansos bpnt agustus 2022",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "BPNT",
+      "category": "Cek Bansos",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -22991,7 +22991,7 @@
       "keyword": "cek bansos kemensos blt minyak goreng",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "BLT",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -23007,7 +23007,7 @@
       "keyword": "cek bansos kemensos go id 2022 blt",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "BLT",
+      "category": "Cek Bansos",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -23103,7 +23103,7 @@
       "keyword": "cek bansos kemensos go id pkh 2021",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "PKH",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -23111,7 +23111,7 @@
       "keyword": "cek bansos kemensos go id pkh bulan maret 2022",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "PKH",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -23119,7 +23119,7 @@
       "keyword": "cek bansos kemensos pbi 2022",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "PBI JKN",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -23183,7 +23183,7 @@
       "keyword": "cek bansos pkh januari 2022",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -23199,7 +23199,7 @@
       "keyword": "cek bansos pkh tahap 1 2022",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "PKH",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -23663,7 +23663,7 @@
       "keyword": "cek nama penerima bansos pkh 2022",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -23719,7 +23719,7 @@
       "keyword": "cek penerima bansos blt bbm",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "BLT",
+      "category": "Cek Bansos",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -23727,7 +23727,7 @@
       "keyword": "cek penerima bansos blt minyak goreng",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "BLT",
+      "category": "Cek Bansos",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -23751,7 +23751,7 @@
       "keyword": "cek penerima bansos pkh 2022",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "PKH",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -23775,7 +23775,7 @@
       "keyword": "cek penerima bantuan pkh 2022",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "PKH",
+      "category": "Cek Bansos",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -25151,7 +25151,7 @@
       "keyword": "nama penerima bansos blt bbm",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "BLT",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -25711,7 +25711,7 @@
       "keyword": "pkh 3 online cek bansos",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "Cek Bansos",
+      "category": "PKH",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -26119,7 +26119,7 @@
       "keyword": "tanggal pencairan pkh 2022",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "Pencairan",
+      "category": "PKH",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
@@ -26127,7 +26127,7 @@
       "keyword": "tanggal pencairan pkh tahap 1 2022",
       "monthly_searches": 0,
       "competition": "Tidak diketahui",
-      "category": "PKH",
+      "category": "Pencairan",
       "decision": "Perlu Pemeriksaan",
       "reason": "Volume pencarian kosong atau tidak tersedia"
     },
