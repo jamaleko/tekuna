@@ -3,10 +3,9 @@ name: Keyword Research
 on:
   workflow_dispatch:
     inputs:
-      input_file:
-        description: "Lokasi file XLSX Keyword Planner"
+      input_url:
+        description: "URL sementara file XLSX dari WordPress"
         required: true
-        default: "keyword-research/input.xlsx"
         type: string
 
 permissions:
@@ -32,18 +31,34 @@ jobs:
           go-version: "1.23"
           cache: false
 
-      - name: Check input file
+      - name: Download XLSX
+        env:
+          INPUT_URL: ${{ inputs.input_url }}
         run: |
-          if [ ! -f "${{ inputs.input_file }}" ]; then
-            echo "::error::File XLSX tidak ditemukan: ${{ inputs.input_file }}"
+          if [[ "$INPUT_URL" != https://* ]]; then
+            echo "::error::URL harus menggunakan HTTPS"
             exit 1
           fi
+
+          mkdir -p keyword-research
+
+          curl --fail --location \
+            --retry 3 \
+            --max-time 120 \
+            "$INPUT_URL" \
+            --output keyword-research/input.xlsx
+
+          if ! unzip -t keyword-research/input.xlsx >/dev/null 2>&1; then
+            echo "::error::File yang diunduh bukan XLSX yang valid"
+            exit 1
+          fi
+
+          echo "File XLSX berhasil diunduh"
 
       - name: Run keyword research
         working-directory: keyword-research
         env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          INPUT_FILE: ../${{ inputs.input_file }}
+          INPUT_FILE: input.xlsx
         run: |
           go run .
 
@@ -54,3 +69,8 @@ jobs:
           path: keyword-research/results.json
           if-no-files-found: error
           retention-days: 7
+
+      - name: Cleanup uploaded XLSX
+        if: always()
+        run: |
+          rm -f keyword-research/input.xlsx
