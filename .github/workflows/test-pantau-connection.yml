@@ -1,5 +1,5 @@
 
-name: Test Koneksi Pantau Bansos
+name: Test Pantau Bansos Connection
 
 on:
   workflow_dispatch:
@@ -9,16 +9,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Tes REST API melalui HTTP
+      - name: Test WordPress connection
         env:
-          API_SECRET: ${{ secrets.LKAZEX_AUTOPUBLISH_SECRET }}
+          WP_SECRET: ${{ secrets.LKAZEX_AUTOPUBLISH_SECRET }}
         run: |
-          echo "Menguji REST API melalui HTTP..."
+          set -euo pipefail
 
-          curl --fail --silent --show-error \
+          if [ -z "$WP_SECRET" ]; then
+            echo "Secret LKAZEX_AUTOPUBLISH_SECRET belum ditemukan."
+            exit 1
+          fi
+
+          RESPONSE=$(curl --fail --silent --show-error \
             --request GET \
-            --header "Authorization: Bearer $API_SECRET" \
-            http://lkazex.web.id/wp-json/lkazex/v1/ping
+            --header "Authorization: Bearer $WP_SECRET" \
+            "https://lkazex.web.id/wp-json/lkazex/v1/ping")
 
-          echo ""
-          echo "Koneksi berhasil."
+          echo "Respons WordPress:"
+          echo "$RESPONSE"
+
+          echo "$RESPONSE" | jq -e '.success == true' > /dev/null
+
+          echo "BERHASIL: GitHub Actions terhubung ke WordPress."
