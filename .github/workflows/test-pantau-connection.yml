@@ -1,23 +1,40 @@
-name: Cek Sertifikat Pantau Bansos
+
+name: Test Koneksi Pantau Bansos
 
 on:
   workflow_dispatch:
 
 jobs:
-  check-ssl:
+  test-connection:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Periksa sertifikat WordPress
+      - name: Siapkan sertifikat perantara
         run: |
-          echo "Memeriksa sertifikat SSL..."
+          echo "Mengambil sertifikat Let's Encrypt YR2..."
 
-          echo | openssl s_client \
-            -connect lkazex.web.id:443 \
-            -servername lkazex.web.id \
-            -showcerts 2>/dev/null \
-            | openssl x509 -noout \
-                -subject \
-                -issuer \
-                -dates \
-                -ext authorityInfoAccess
+          curl -fsS http://yr2.i.lencr.org/ -o yr2.der
+
+          openssl x509 -inform DER \
+            -in yr2.der \
+            -out yr2.pem
+
+          echo "Memvalidasi sertifikat perantara..."
+
+          openssl verify \
+            -CAfile /etc/ssl/certs/ca-certificates.crt \
+            yr2.pem
+
+          cat /etc/ssl/certs/ca-certificates.crt yr2.pem > custom-ca.pem
+
+      - name: Tes REST API WordPress
+        run: |
+          echo "Menguji koneksi WordPress..."
+
+          curl --fail --silent --show-error \
+            --cacert custom-ca.pem \
+            --header "Authorization: Bearer ${{ secrets.LKAZEX_AUTOPUBLISH_SECRET }}" \
+            "https://lkazex.web.id/wp-json/lkazex/v1/ping"
+
+          echo ""
+          echo "Koneksi berhasil."
