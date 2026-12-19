@@ -70,6 +70,7 @@ const { chromium } = require('playwright');
       polling: 3000
     });
 
+    
     // 5. Baca hasil penerbitan
     const result = await status.innerText();
 
@@ -81,62 +82,40 @@ const { chromium } = require('playwright');
 
     console.log('Artikel berhasil diterbitkan.');
 
-    // Ambil URL artikel dari hasil status
-    const articleMatch = result.match(
-      /https:\/\/lkazex\.web\.id\/[^\s<>"']+/i
-    );
+    // Ambil tautan Edit Artikel langsung dari HTML
+    const editLink = status.locator('a').filter({
+      hasText: /edit artikel/i
+    }).first();
 
-    if (!articleMatch) {
-      throw new Error('URL artikel tidak ditemukan dalam hasil penerbitan.');
+    await editLink.waitFor({
+      state: 'visible',
+      timeout: 30000
+    });
+
+    const editHref = await editLink.getAttribute('href');
+
+    if (!editHref) {
+      throw new Error('URL Edit Artikel tidak ditemukan.');
     }
 
-    const articleUrl = articleMatch[0].replace(/[),.;]+$/, '');
+    const parsedUrl = new URL(editHref, page.url());
 
-    console.log('URL artikel:', articleUrl);
-
-    // Ambil slug artikel
-    const articlePath = new URL(articleUrl).pathname;
-    const slug = articlePath.split('/').filter(Boolean).pop();
-
-    if (!slug) {
-      throw new Error('Slug artikel tidak ditemukan.');
+    if (
+      parsedUrl.origin !== 'https://lkazex.web.id' ||
+      !parsedUrl.pathname.includes('/wp-admin/')
+    ) {
+      throw new Error('URL Edit Artikel tidak valid: ' + parsedUrl.href);
     }
 
-    // 6. Cari ID artikel melalui WordPress REST API
-    console.log('Mencari ID artikel melalui REST API...');
+    console.log('URL Edit Artikel ditemukan:', parsedUrl.href);
 
-    const apiUrl =
-      'https://lkazex.web.id/wp-json/wp/v2/posts?slug=' +
-      encodeURIComponent(slug) +
-      '&_fields=id,link';
+    // 6. Buka halaman edit artikel
+    console.log('Membuka halaman edit artikel...');
 
-    const apiResponse = await page.request.get(apiUrl);
-
-    if (!apiResponse.ok()) {
-      throw new Error(
-        'REST API gagal: HTTP ' + apiResponse.status()
-      );
-    }
-
-    const posts = await apiResponse.json();
-
-    if (!Array.isArray(posts) || posts.length === 0) {
-      throw new Error('Artikel tidak ditemukan melalui REST API.');
-    }
-
-    const postId = posts[0].id;
-
-    if (!postId) {
-      throw new Error('ID artikel tidak ditemukan.');
-    }
-
-    const editUrl =
-      'https://lkazex.web.id/wp-admin/post.php?post=' +
-      postId +
-      '&action=edit';
-
-    console.log('ID artikel:', postId);
-    console.log('URL edit artikel:', editUrl);
+    await page.goto(parsedUrl.href, {
+      waitUntil: 'domcontentloaded',
+      timeout: 60000
+    });
 
     // 7. Buka halaman edit artikel
     console.log('Membuka halaman edit artikel...');
