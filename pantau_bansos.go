@@ -139,12 +139,8 @@ ISI ARTIKEL (HTML):
 		uint32(seedHash[3]))
 
 	// Prompt gambar sederhana, tanpa manusia, dan mengikuti topik artikel.
-	imagePrompt := "Professional editorial still life photograph about " +
-		title + ". " +
-		"Show relevant objects and surroundings related to the specific topic. " +
-		"Creative composition, varied camera angle, natural lighting, realistic photography. " +
-		"No people, no human subjects, no text, no logos, no watermark. " +
-		"Landscape 16:9."
+	imagePrompt := "realistic editorial photograph about " + title +
+		", relevant objects, creative composition, no people, no text, landscape"
 	
 	params := url.Values{}
 	params.Set("width", "768")
@@ -154,7 +150,9 @@ ISI ARTIKEL (HTML):
 	params.Set("safe", "true")
 	
 	imageURL := "https://image.pollinations.ai/prompt/" +
-		url.PathEscape(imagePrompt) + "?" + params.Encode()
+		url.PathEscape(imagePrompt) +
+		"?width=768&height=432&seed=" +
+		strconv.FormatInt(seed, 10)
 
 	output := pantauBansosBlock("JUDUL ARTIKEL", title)
 	output += pantauBansosBlock("SEO TITLE", pantauBansosFirstLine(extractPantauSection(article, "SEO TITLE:")))
