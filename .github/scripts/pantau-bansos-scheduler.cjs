@@ -120,7 +120,7 @@ const { chromium } = require('playwright');
     // 7. Buka halaman edit artikel
     console.log('Membuka halaman edit artikel...');
 
-    await page.goto(editUrl, {
+    await page.goto(parsedUrl.href, {
       waitUntil: 'domcontentloaded',
       timeout: 60000
     });
