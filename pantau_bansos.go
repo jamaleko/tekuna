@@ -138,25 +138,21 @@ ISI ARTIKEL (HTML):
 		uint32(seedHash[2])<<8 |
 		uint32(seedHash[3]))
 
-	// Prompt gambar khusus: tanpa manusia dan lebih bervariasi.
-	imagePrompt := "Create a unique editorial featured image illustrating this Indonesian social assistance information topic: " +
+	// Prompt gambar sederhana, tanpa manusia, dan mengikuti topik artikel.
+	imagePrompt := "Professional editorial still life photograph about " +
 		title + ". " +
-		"Understand the specific topic and choose relevant visual objects, props, and surroundings that represent it. " +
-		"Use a creative editorial still-life or realistic environmental composition. " +
-		"Vary the visual concept, camera angle, framing, lighting, background, and arrangement according to the article topic. " +
-		"Use relevant objects such as generic paperwork without readable text, folders, cards, calendars, computers, data charts, envelopes, household necessities, or other topic-related objects only when relevant. " +
-		"Do not repeatedly use the same generic document and checkmark composition. " +
-		"ABSOLUTELY NO PEOPLE: no humans, persons, faces, heads, bodies, hands, arms, legs, silhouettes, crowds, portraits, or human reflections. " +
-		"No human figures in the background. No text, no letters, no numbers, no logos, no watermark, no government emblems. " +
-		"Professional high-quality editorial photography, landscape 16:9 composition."
-
+		"Show relevant objects and surroundings related to the specific topic. " +
+		"Creative composition, varied camera angle, natural lighting, realistic photography. " +
+		"No people, no human subjects, no text, no logos, no watermark. " +
+		"Landscape 16:9."
+	
 	params := url.Values{}
 	params.Set("width", "768")
 	params.Set("height", "432")
 	params.Set("seed", strconv.FormatInt(seed, 10))
 	params.Set("nologo", "true")
 	params.Set("safe", "true")
-
+	
 	imageURL := "https://image.pollinations.ai/prompt/" +
 		url.PathEscape(imagePrompt) + "?" + params.Encode()
 
