@@ -1,0 +1,56 @@
+name: Keyword Research
+
+on:
+  workflow_dispatch:
+    inputs:
+      input_file:
+        description: "Lokasi file XLSX Keyword Planner"
+        required: true
+        default: "keyword-research/input.xlsx"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keyword-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    name: Process Keyword Data
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache: false
+
+      - name: Check input file
+        run: |
+          if [ ! -f "${{ inputs.input_file }}" ]; then
+            echo "::error::File XLSX tidak ditemukan: ${{ inputs.input_file }}"
+            exit 1
+          fi
+
+      - name: Run keyword research
+        working-directory: keyword-research
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          INPUT_FILE: ../${{ inputs.input_file }}
+        run: |
+          go run .
+
+      - name: Upload research results
+        uses: actions/upload-artifact@v4
+        with:
+          name: keyword-research-results
+          path: keyword-research/results.json
+          if-no-files-found: error
+          retention-days: 7
