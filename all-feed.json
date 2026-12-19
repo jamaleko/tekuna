@@ -1,20 +1,32 @@
 {
-  "generated_at": "2026-12-18T11:31:04Z",
-  "total": 15,
-  "new": 3,
+  "generated_at": "2026-12-19T08:58:37Z",
+  "total": 12,
+  "new": 0,
   "used": 12,
   "results": [
     {
       "title": "Judul dari URL: setelah el nino datanglah la nina bmkg ungkap dampaknya ke ri",
       "link": "https://www.kompas.com/sains/read/2026/12/18/130000123/setelah-el-nino-datanglah-la-nina-bmkg-ungkap-dampaknya-ke-ri",
-      "used": false,
-      "status": "baru"
+      "used": true,
+      "status": "pernah diproses"
+    },
+    {
+      "title": "Incursion di Avengers: Doomsday, Bisakah Semesta Saling Bertabrakan?",
+      "link": "https://inet.detik.com/science/d-8804806/incursion-di-avengers-doomsday-bisakah-semesta-saling-bertabrakan",
+      "used": true,
+      "status": "pernah diproses"
+    },
+    {
+      "title": "Google Minta Izin Mau Lepas 64 Juta Nyamuk Jantan",
+      "link": "https://inet.detik.com/science/d-8804348/google-minta-izin-mau-lepas-64-juta-nyamuk-jantan",
+      "used": true,
+      "status": "pernah diproses"
     },
     {
       "title": "Puluhan Tahun Disimpan, Batu Ini Ternyata Harta Karun Tata Surya",
       "link": "https://inet.detik.com/science/d-8803677/puluhan-tahun-disimpan-batu-ini-ternyata-harta-karun-tata-surya",
-      "used": false,
-      "status": "baru"
+      "used": true,
+      "status": "pernah diproses"
     },
     {
       "title": "Kisah Pohon Paling Kesepian di Dunia, Bertahan 300 Tahun di Sahara",
@@ -61,36 +73,6 @@
     {
       "title": "Batuan di Tebing Bengkulu Mungkin Simpan Jejak Purba, Seberapa Tua?",
       "link": "https://inet.detik.com/science/d-8801411/batuan-di-tebing-bengkulu-mungkin-simpan-jejak-purba-seberapa-tua",
-      "used": true,
-      "status": "pernah diproses"
-    },
-    {
-      "title": "Longsor Singkap 'Harta Karun' Geologi Tersembunyi di Tebing Bengkulu",
-      "link": "https://inet.detik.com/science/d-8800841/longsor-singkap-harta-karun-geologi-tersembunyi-di-tebing-bengkulu",
-      "used": true,
-      "status": "pernah diproses"
-    },
-    {
-      "title": "Laophis, Ular Berbisa Terbesar Sepanjang Sejarah",
-      "link": "https://inet.detik.com/science/d-8800768/laophis-ular-berbisa-terbesar-sepanjang-sejarah",
-      "used": true,
-      "status": "pernah diproses"
-    },
-    {
-      "title": "Viral Tebing di Bengkulu Mirip Bangunan Kuno, Ini Penjelasan Ahli ITB",
-      "link": "https://inet.detik.com/science/d-8800561/viral-tebing-di-bengkulu-mirip-bangunan-kuno-ini-penjelasan-ahli-itb",
-      "used": false,
-      "status": "baru"
-    },
-    {
-      "title": "Mineral Terlangka di Dunia, Hanya Ada Satu Spesimen di Myanmar",
-      "link": "https://inet.detik.com/science/d-8797112/mineral-terlangka-di-dunia-hanya-ada-satu-spesimen-di-myanmar",
-      "used": true,
-      "status": "pernah diproses"
-    },
-    {
-      "title": "Mengapa Ada Fenomena Hujan di Satu Tempat tapi Wilayah Sebelahnya Kering?",
-      "link": "https://inet.detik.com/science/d-8800060/mengapa-ada-fenomena-hujan-di-satu-tempat-tapi-wilayah-sebelahnya-kering",
       "used": true,
       "status": "pernah diproses"
     }
