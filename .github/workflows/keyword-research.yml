@@ -4,12 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       input_url:
-        description: "URL sementara file XLSX dari WordPress"
+        description: "Signed temporary XLSX download URL from WordPress"
         required: true
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: keyword-research
@@ -24,6 +24,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Go
         uses: actions/setup-go@v5
@@ -35,8 +37,10 @@ jobs:
         env:
           INPUT_URL: ${{ inputs.input_url }}
         run: |
+          set -euo pipefail
+
           if [[ "$INPUT_URL" != https://* ]]; then
-            echo "::error::URL harus menggunakan HTTPS"
+            echo "::error::Download URL must use HTTPS"
             exit 1
           fi
 
@@ -44,33 +48,49 @@ jobs:
 
           curl --fail --location \
             --retry 3 \
-            --max-time 120 \
-            "$INPUT_URL" \
-            --output keyword-research/input.xlsx
+            --max-time 180 \
+            --output keyword-research/input.xlsx \
+            "$INPUT_URL"
 
-          if ! unzip -t keyword-research/input.xlsx >/dev/null 2>&1; then
-            echo "::error::File yang diunduh bukan XLSX yang valid"
+          if [[ ! -s keyword-research/input.xlsx ]]; then
+            echo "::error::Downloaded XLSX is empty"
             exit 1
           fi
 
-          echo "File XLSX berhasil diunduh"
+          if ! unzip -t keyword-research/input.xlsx >/dev/null 2>&1; then
+            echo "::error::Downloaded file is not a valid XLSX"
+            exit 1
+          fi
 
       - name: Run keyword research
         working-directory: keyword-research
         env:
           INPUT_FILE: input.xlsx
         run: |
+          set -euo pipefail
+          go mod download
           go run .
 
-      - name: Upload research results
-        uses: actions/upload-artifact@v4
-        with:
-          name: keyword-research-results
-          path: keyword-research/results.json
-          if-no-files-found: error
-          retention-days: 7
+          test -s results.json
+          python3 -m json.tool results.json >/dev/null
 
-      - name: Cleanup uploaded XLSX
+      - name: Publish research results
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add keyword-research/results.json
+
+          if git diff --cached --quiet; then
+            echo "No changes to research results."
+          else
+            git commit -m "Update keyword research results"
+            git push origin HEAD:main
+          fi
+
+      - name: Cleanup XLSX
         if: always()
         run: |
           rm -f keyword-research/input.xlsx
