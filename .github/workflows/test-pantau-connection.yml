@@ -1,45 +1,29 @@
 
-name: Test Koneksi Pantau Bansos
+name: Diagnostik SSL Pantau Bansos
 
 on:
   workflow_dispatch:
 
 jobs:
-  test-connection:
+  check-ssl:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Siapkan sertifikat perantara
+      - name: Periksa rantai sertifikat SSL
         run: |
-          echo "Mengambil sertifikat Let's Encrypt YR2..."
+          echo "Memeriksa rantai sertifikat SSL LKazex..."
+          echo ""
 
-          curl -fsS http://yr2.i.lencr.org/ -o yr2.der
-
-          openssl x509 -inform DER \
-            -in yr2.der \
-            -out yr2.pem
-
-          echo "Memvalidasi sertifikat perantara..."
-
-          openssl verify \
-            -CAfile /etc/ssl/certs/ca-certificates.crt \
-            yr2.pem
-
-          cat /etc/ssl/certs/ca-certificates.crt yr2.pem > custom-ca.pem
-      - name: Periksa rantai SSL
-        run: |
           echo | openssl s_client \
             -connect lkazex.web.id:443 \
             -servername lkazex.web.id \
-            -showcerts 2>&1
-      - name: Tes REST API WordPress
-        run: |
-          echo "Menguji koneksi WordPress..."
-
-          curl --fail --silent --show-error \
-            --cacert custom-ca.pem \
-            --header "Authorization: Bearer ${{ secrets.LKAZEX_AUTOPUBLISH_SECRET }}" \
-            "https://lkazex.web.id/wp-json/lkazex/v1/ping"
+            -showcerts 2>&1 | tee ssl-diagnostic.txt
 
           echo ""
-          echo "Koneksi berhasil."
+          echo "=================================="
+          echo "HASIL VERIFIKASI SSL"
+          echo "=================================="
+
+          grep -E \
+            "Certificate chain|depth=|Verify return code|verify error|Verification" \
+            ssl-diagnostic.txt || true
