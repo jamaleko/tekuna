@@ -5,16 +5,23 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
+	"sort"
+	"strconv"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/xuri/excelize/v2"
 )
 
 type Keyword struct {
 	Keyword     string `json:"keyword"`
-	Volume      string `json:"monthly_searches"`
+	Volume      int    `json:"monthly_searches"`
 	Competition string `json:"competition"`
+	Category    string `json:"category"`
+	Decision    string `json:"decision"`
+	Reason      string `json:"reason"`
 }
 
 type ResearchResult struct {
@@ -24,13 +31,134 @@ type ResearchResult struct {
 	GeneratedAt string    `json:"generated_at"`
 	TotalRows   int       `json:"total_rows"`
 	TotalRead   int       `json:"total_read"`
+	Relevant    int       `json:"relevant"`
+	Rejected    int       `json:"rejected"`
+	Duplicates  int       `json:"duplicates"`
+	NoVolume    int       `json:"no_volume"`
+	Candidates  int       `json:"candidates"`
 	Keywords    []Keyword `json:"keywords"`
 }
 
-func normalizeHeader(value string) string {
+var categories = map[string][]string{
+	"Cek Bansos": {
+		"cek bansos",
+		"cara cek bansos",
+		"cek penerima bansos",
+		"cek penerima bantuan",
+		"cek bantuan sosial",
+		"nama penerima bansos",
+		"nama tidak muncul",
+		"tidak terdaftar bansos",
+	},
+	"DTSEN": {
+		"dtsen",
+		"data tunggal sosial ekonomi nasional",
+		"data sosial ekonomi nasional",
+	},
+	"Desil": {
+		"desil",
+		"desil bansos",
+		"desil 1",
+		"desil 2",
+		"desil 3",
+		"desil 4",
+		"desil 5",
+		"desil 6",
+		"desil 7",
+		"desil 8",
+		"desil 9",
+		"desil 10",
+	},
+	"PKH": {
+		"pkh",
+		"program keluarga harapan",
+		"bantuan pkh",
+		"penerima pkh",
+		"pencairan pkh",
+	},
+	"BPNT": {
+		"bpnt",
+		"bantuan pangan non tunai",
+		"kartu sembako",
+		"bantuan sembako",
+		"penerima bpnt",
+		"pencairan bpnt",
+	},
+	"PBI JKN": {
+		"pbi jkn",
+		"pbi",
+		"bpjs gratis",
+		"bpjs kesehatan gratis",
+		"penerima pbi",
+		"bantuan iuran",
+	},
+	"BLT": {
+		"blt",
+		"bantuan langsung tunai",
+		"blt desa",
+		"penerima blt",
+	},
+	"Perbaikan Data": {
+		"perbaiki data bansos",
+		"memperbaiki data bansos",
+		"perbaikan data bansos",
+		"ubah data bansos",
+		"update data bansos",
+		"usul bansos",
+		"sanggah bansos",
+		"nama tidak muncul",
+		"data tidak sesuai",
+	},
+	"Pencairan": {
+		"pencairan bansos",
+		"jadwal pencairan",
+		"tanggal pencairan",
+		"bansos cair",
+		"bansos kapan cair",
+		"saldo bansos",
+	},
+}
+
+var irrelevantWords = []string{
+	"login",
+	"password",
+	"download apk",
+	"mod apk",
+	"game",
+	"free fire",
+	"mobile legends",
+	"lowongan kerja",
+	"loker",
+	"rekrutmen",
+	"film",
+	"drama",
+	"lagu",
+	"mp3",
+	"judi",
+	"slot online",
+}
+
+func normalize(value string) string {
 	value = strings.ToLower(strings.TrimSpace(value))
 
-	replacer := strings.NewReplacer(
+	var result strings.Builder
+	space := false
+
+	for _, r := range value {
+		if unicode.IsLetter(r) || unicode.IsDigit(r) {
+			result.WriteRune(r)
+			space = false
+		} else if !space {
+			result.WriteRune(' ')
+			space = true
+		}
+	}
+
+	return strings.TrimSpace(result.String())
+}
+
+func normalizeHeader(value string) string {
+	return strings.NewReplacer(
 		" ", "",
 		".", "",
 		",", "",
@@ -40,9 +168,30 @@ func normalizeHeader(value string) string {
 		")", "",
 		":", "",
 		"/", "",
-	)
+	).Replace(strings.ToLower(strings.TrimSpace(value)))
+}
 
-	return replacer.Replace(value)
+// Menolak keyword yang diawali http, https, atau www.
+// Spasi dan tab setelah kata tersebut juga dideteksi.
+func isURLKeyword(keyword string) bool {
+	normalized := strings.ToLower(strings.TrimSpace(keyword))
+
+	prefixes := []string{
+		"http ",
+		"https ",
+		"www ",
+		"http\t",
+		"https\t",
+		"www\t",
+	}
+
+	for _, prefix := range prefixes {
+		if strings.HasPrefix(normalized, prefix) {
+			return true
+		}
+	}
+
+	return false
 }
 
 func findColumn(headers []string, aliases []string) int {
@@ -98,6 +247,103 @@ func cellValue(row []string, index int) string {
 	return strings.TrimSpace(row[index])
 }
 
+var nonDigitPattern = regexp.MustCompile(`[^0-9]`)
+
+func parseVolume(value string) int {
+	value = strings.TrimSpace(value)
+
+	if value == "" || value == "-" {
+		return 0
+	}
+
+	value = nonDigitPattern.ReplaceAllString(value, "")
+
+	if value == "" {
+		return 0
+	}
+
+	number, err := strconv.Atoi(value)
+	if err != nil {
+		return 0
+	}
+
+	return number
+}
+
+func detectCategory(keyword string) string {
+	normalized := normalize(keyword)
+
+	for category, terms := range categories {
+		for _, term := range terms {
+			term = normalize(term)
+
+			if normalized == term ||
+				strings.Contains(normalized, term) {
+				return category
+			}
+		}
+	}
+
+	return ""
+}
+
+func isIrrelevant(keyword string) bool {
+	normalized := normalize(keyword)
+
+	for _, word := range irrelevantWords {
+		if strings.Contains(normalized, normalize(word)) {
+			return true
+		}
+	}
+
+	return false
+}
+
+func classify(keyword string, volume int, competition string) Keyword {
+	result := Keyword{
+		Keyword:     keyword,
+		Volume:      volume,
+		Competition: competition,
+	}
+
+	// Prioritas pertama: keyword URL langsung ditolak.
+	if isURLKeyword(keyword) {
+		result.Decision = "Ditolak"
+		result.Reason = "Diawali kata http, https, atau www"
+		return result
+	}
+
+	// Menolak keyword yang tidak berhubungan dengan bansos.
+	if isIrrelevant(keyword) {
+		result.Decision = "Ditolak"
+		result.Reason = "Tidak relevan dengan Pantau Bansos"
+		return result
+	}
+
+	// Mencari kategori berdasarkan kata kunci.
+	category := detectCategory(keyword)
+
+	if category == "" {
+		result.Decision = "Ditolak"
+		result.Reason = "Belum cocok dengan kategori Pantau Bansos"
+		return result
+	}
+
+	result.Category = category
+
+	// Volume kosong tidak otomatis dianggap nol pencarian.
+	if volume <= 0 {
+		result.Decision = "Perlu Pemeriksaan"
+		result.Reason = "Volume pencarian kosong atau tidak tersedia"
+		return result
+	}
+
+	result.Decision = "Kandidat"
+	result.Reason = "Relevan dengan topik Pantau Bansos"
+
+	return result
+}
+
 func main() {
 	inputFile := os.Getenv("INPUT_FILE")
 
@@ -122,7 +368,7 @@ func main() {
 	sheets := file.GetSheetList()
 
 	if len(sheets) == 0 {
-		fmt.Println("File XLSX tidak memiliki sheet.")
+		fmt.Println("File XLSX tidak memiliki sheet")
 		os.Exit(1)
 	}
 
@@ -138,38 +384,87 @@ func main() {
 		findHeaderRow(rows)
 
 	if headerRow < 0 {
-		fmt.Println("Header Keyword dan Avg. monthly searches tidak ditemukan.")
-		fmt.Println("Periksa format ekspor Google Keyword Planner.")
+		fmt.Println("Kolom Keyword dan Avg. monthly searches tidak ditemukan")
 		os.Exit(1)
 	}
 
-	keywords := make([]Keyword, 0, len(rows)-headerRow-1)
+	seen := make(map[string]bool)
+	keywords := make([]Keyword, 0, len(rows))
+
+	relevant := 0
+	rejected := 0
+	duplicates := 0
+	noVolume := 0
+	candidates := 0
 
 	for i := headerRow + 1; i < len(rows); i++ {
 		row := rows[i]
 
-		keyword := cellValue(row, keywordCol)
+		name := cellValue(row, keywordCol)
 
-		if keyword == "" {
+		if name == "" {
 			continue
 		}
 
-		item := Keyword{
-			Keyword:     keyword,
-			Volume:      cellValue(row, volumeCol),
-			Competition: cellValue(row, competitionCol),
+		key := normalize(name)
+
+		if seen[key] {
+			duplicates++
+			continue
 		}
 
+		seen[key] = true
+
+		volume := parseVolume(cellValue(row, volumeCol))
+		competition := cellValue(row, competitionCol)
+
+		item := classify(name, volume, competition)
+
 		keywords = append(keywords, item)
+
+		if item.Decision == "Ditolak" {
+			rejected++
+		} else {
+			relevant++
+		}
+
+		if volume <= 0 {
+			noVolume++
+		}
+
+		if item.Decision == "Kandidat" {
+			candidates++
+		}
 	}
 
+	// Kandidat ditampilkan lebih dahulu, kemudian diurutkan
+	// berdasarkan volume pencarian tertinggi.
+	sort.SliceStable(keywords, func(i, j int) bool {
+		if keywords[i].Decision == "Kandidat" &&
+			keywords[j].Decision != "Kandidat" {
+			return true
+		}
+
+		if keywords[i].Decision != "Kandidat" &&
+			keywords[j].Decision == "Kandidat" {
+			return false
+		}
+
+		return keywords[i].Volume > keywords[j].Volume
+	})
+
 	result := ResearchResult{
-		Status:      "imported",
+		Status:      "completed",
 		SourceFile:  filepath.Base(inputFile),
 		Sheet:       sheetName,
 		GeneratedAt: time.Now().Format(time.RFC3339),
 		TotalRows:   len(rows),
 		TotalRead:   len(keywords),
+		Relevant:    relevant,
+		Rejected:    rejected,
+		Duplicates:  duplicates,
+		NoVolume:    noVolume,
+		Candidates:  candidates,
 		Keywords:    keywords,
 	}
 
@@ -179,18 +474,21 @@ func main() {
 		os.Exit(1)
 	}
 
-	outputPath := "results.json"
-
-	if err := os.WriteFile(outputPath, output, 0644); err != nil {
-		fmt.Printf("Gagal menyimpan hasil: %v\n", err)
+	if err := os.WriteFile("results.json", output, 0644); err != nil {
+		fmt.Printf("Gagal menyimpan JSON: %v\n", err)
 		os.Exit(1)
 	}
 
 	fmt.Println("================================")
-	fmt.Println("KEYWORD XLSX IMPORT SELESAI")
+	fmt.Println("RISET KEYWORD SELESAI")
 	fmt.Println("================================")
-	fmt.Printf("Sheet          : %s\n", sheetName)
-	fmt.Printf("Total baris    : %d\n", len(rows))
-	fmt.Printf("Keyword terbaca: %d\n", len(keywords))
-	fmt.Printf("Hasil          : %s\n", outputPath)
+	fmt.Printf("Sheet           : %s\n", sheetName)
+	fmt.Printf("Total baris     : %d\n", len(rows))
+	fmt.Printf("Keyword terbaca : %d\n", len(keywords))
+	fmt.Printf("Relevan         : %d\n", relevant)
+	fmt.Printf("Ditolak         : %d\n", rejected)
+	fmt.Printf("Duplikat        : %d\n", duplicates)
+	fmt.Printf("Tanpa volume    : %d\n", noVolume)
+	fmt.Printf("Kandidat        : %d\n", candidates)
+	fmt.Println("Hasil           : results.json")
 }
