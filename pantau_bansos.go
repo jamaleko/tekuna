@@ -1,3 +1,4 @@
+
 package main
 
 import (
@@ -138,21 +139,19 @@ ISI ARTIKEL (HTML):
 		uint32(seedHash[2])<<8 |
 		uint32(seedHash[3]))
 
-	// Prompt gambar sederhana, tanpa manusia, dan mengikuti topik artikel.
-	imagePrompt := "realistic editorial photograph about " + title +
-		", relevant objects, creative composition, no people, no text, landscape"
-	
+	// Membuat konsep gambar berdasarkan keyword dan judul artikel.
+	imagePrompt := buildPantauBansosImagePrompt(keyword, title)
+
 	params := url.Values{}
 	params.Set("width", "768")
 	params.Set("height", "432")
 	params.Set("seed", strconv.FormatInt(seed, 10))
 	params.Set("nologo", "true")
 	params.Set("safe", "true")
-	
+
 	imageURL := "https://image.pollinations.ai/prompt/" +
 		url.PathEscape(imagePrompt) +
-		"?width=768&height=432&seed=" +
-		strconv.FormatInt(seed, 10)
+		"?" + params.Encode()
 
 	output := pantauBansosBlock("JUDUL ARTIKEL", title)
 	output += pantauBansosBlock("SEO TITLE", pantauBansosFirstLine(extractPantauSection(article, "SEO TITLE:")))
@@ -168,7 +167,58 @@ ISI ARTIKEL (HTML):
 	}
 
 	fmt.Println("Draft Pantau Bansos berhasil dibuat untuk keyword:", keyword)
+	fmt.Println("Konsep gambar:", imagePrompt)
+
 	return nil
+}
+
+// buildPantauBansosImagePrompt memilih konsep visual sesuai topik artikel.
+func buildPantauBansosImagePrompt(keyword, title string) string {
+	text := strings.ToLower(keyword + " " + title)
+
+	switch {
+	case strings.Contains(text, "bpnt"),
+		strings.Contains(text, "sembako"),
+		strings.Contains(text, "bantuan pangan"),
+		strings.Contains(text, "pangan non tunai"):
+
+		return "Realistic editorial still life photograph of Indonesian food assistance groceries: bags of rice, eggs, cooking oil, sugar and other staple foods arranged neatly on a table. Close-up composition, objects fill the frame, natural indoor lighting, no people, no scenery, no readable text, no logos."
+
+	case strings.Contains(text, "pkh"),
+		strings.Contains(text, "program keluarga harapan"),
+		strings.Contains(text, "keluarga penerima"),
+		strings.Contains(text, "ibu hamil"),
+		strings.Contains(text, "anak sekolah"):
+
+		return "Realistic editorial still life photograph of family assistance necessities on a desk: school books, notebooks, pencils, school bag, family documents and a folder. Indonesian public social assistance context, close-up composition, natural indoor lighting, no people, no scenery, no readable text, no logos."
+
+	case strings.Contains(text, "dtsen"),
+		strings.Contains(text, "desil"),
+		strings.Contains(text, "data tunggal"),
+		strings.Contains(text, "data sosial"):
+
+		return "Realistic editorial photograph of a computer monitor displaying generic social welfare data charts and household statistics, with paperwork and folders on an office desk. Close-up composition, Indonesian public service office atmosphere, natural indoor lighting, no people, no scenery, no readable text, no logos."
+
+	case strings.Contains(text, "pbi"),
+		strings.Contains(text, "jkn"),
+		strings.Contains(text, "bpjs kesehatan"),
+		strings.Contains(text, "jaminan kesehatan"):
+
+		return "Realistic editorial still life photograph of a generic health insurance membership card, medical administration documents, a folder and a stethoscope on a clean office desk. Indonesian public healthcare assistance context, close-up composition, natural indoor lighting, no people, no scenery, no readable text, no logos."
+
+	case strings.Contains(text, "cek bansos"),
+		strings.Contains(text, "cara cek"),
+		strings.Contains(text, "cek penerima"),
+		strings.Contains(text, "status penerima"),
+		strings.Contains(text, "bantuan 600"),
+		strings.Contains(text, "nominal bantuan"):
+
+		return "Realistic editorial photograph of a laptop screen showing a generic social assistance eligibility checking website with simple tables and forms, beside a paper application form and calculator on an office desk. Close-up composition, Indonesian public service office atmosphere, no people, no scenery, no logos, no watermark."
+
+	default:
+
+		return "Realistic editorial still life photograph of Indonesian social assistance administration documents, a blank aid application form, folders, paperwork, calculator and laptop on an office desk. Close-up composition, objects fill the frame, natural indoor lighting, no people, no scenery, no readable text, no logos."
+	}
 }
 
 func extractPantauSection(content, heading string) string {
