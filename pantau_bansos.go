@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -10,6 +11,7 @@ import (
 	"net/url"
 	"os"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -66,6 +68,7 @@ ISI ARTIKEL (HTML):
 		},
 		"temperature": 0.65,
 	}
+
 	body, err := json.Marshal(payload)
 	if err != nil {
 		return err
@@ -75,6 +78,7 @@ ISI ARTIKEL (HTML):
 	if err != nil {
 		return err
 	}
+
 	req.Header.Set("Authorization", "Bearer "+apiKey)
 	req.Header.Set("Content-Type", "application/json")
 
@@ -84,10 +88,12 @@ ISI ARTIKEL (HTML):
 		return fmt.Errorf("request Groq gagal: %w", err)
 	}
 	defer resp.Body.Close()
+
 	respBody, err := io.ReadAll(io.LimitReader(resp.Body, 8*1024*1024))
 	if err != nil {
 		return err
 	}
+
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		return fmt.Errorf("Groq HTTP %d: %s", resp.StatusCode, string(respBody))
 	}
@@ -99,12 +105,15 @@ ISI ARTIKEL (HTML):
 			} `json:"message"`
 		} `json:"choices"`
 	}
+
 	if err := json.Unmarshal(respBody, &result); err != nil {
 		return fmt.Errorf("respons Groq tidak valid: %w", err)
 	}
+
 	if len(result.Choices) == 0 {
 		return errors.New("Groq tidak mengembalikan artikel")
 	}
+
 	article := strings.TrimSpace(result.Choices[0].Message.Content)
 	article = strings.TrimSpace(strings.TrimPrefix(article, "```html"))
 	article = strings.TrimSpace(strings.TrimSuffix(article, "```"))
@@ -115,12 +124,41 @@ ISI ARTIKEL (HTML):
 	if title == "" {
 		return errors.New("hasil AI tidak memiliki JUDUL ARTIKEL")
 	}
+
 	if strings.TrimSpace(extractPantauSection(article, "ISI ARTIKEL (HTML):")) == "" {
 		return errors.New("hasil AI tidak memiliki ISI ARTIKEL (HTML)")
 	}
 
-	imagePrompt := "Editorial documentary-style featured photograph for an Indonesian public social assistance information article about " + title + ". Realistic Indonesian setting, respectful everyday people, natural lighting, professional news photography, landscape composition, no text, no logos, no watermark, no government emblems."
-	imageURL := "https://image.pollinations.ai/prompt/" + url.PathEscape(imagePrompt) + "?width=768&height=432&nologo=true&safe=true"
+	// Seed berbeda berdasarkan keyword dan judul artikel.
+	seedSource := strings.ToLower(keyword + "|" + title)
+	seedHash := sha256.Sum256([]byte(seedSource))
+
+	seed := int64(uint32(seedHash[0])<<24 |
+		uint32(seedHash[1])<<16 |
+		uint32(seedHash[2])<<8 |
+		uint32(seedHash[3]))
+
+	// Prompt gambar khusus: tanpa manusia dan lebih bervariasi.
+	imagePrompt := "Create a unique editorial featured image illustrating this Indonesian social assistance information topic: " +
+		title + ". " +
+		"Understand the specific topic and choose relevant visual objects, props, and surroundings that represent it. " +
+		"Use a creative editorial still-life or realistic environmental composition. " +
+		"Vary the visual concept, camera angle, framing, lighting, background, and arrangement according to the article topic. " +
+		"Use relevant objects such as generic paperwork without readable text, folders, cards, calendars, computers, data charts, envelopes, household necessities, or other topic-related objects only when relevant. " +
+		"Do not repeatedly use the same generic document and checkmark composition. " +
+		"ABSOLUTELY NO PEOPLE: no humans, persons, faces, heads, bodies, hands, arms, legs, silhouettes, crowds, portraits, or human reflections. " +
+		"No human figures in the background. No text, no letters, no numbers, no logos, no watermark, no government emblems. " +
+		"Professional high-quality editorial photography, landscape 16:9 composition."
+
+	params := url.Values{}
+	params.Set("width", "768")
+	params.Set("height", "432")
+	params.Set("seed", strconv.FormatInt(seed, 10))
+	params.Set("nologo", "true")
+	params.Set("safe", "true")
+
+	imageURL := "https://image.pollinations.ai/prompt/" +
+		url.PathEscape(imagePrompt) + "?" + params.Encode()
 
 	output := pantauBansosBlock("JUDUL ARTIKEL", title)
 	output += pantauBansosBlock("SEO TITLE", pantauBansosFirstLine(extractPantauSection(article, "SEO TITLE:")))
@@ -130,9 +168,11 @@ ISI ARTIKEL (HTML):
 	output += pantauBansosBlock("LINK GAMBAR", imageURL)
 	output += pantauBansosBlock("LINK SUMBER", "https://kemensos.go.id/")
 	output += pantauBansosBlock("ISI ARTIKEL (HTML)", extractPantauSection(article, "ISI ARTIKEL (HTML):"))
+
 	if err := os.WriteFile("pantau-bansos-draft.txt", []byte(output), 0644); err != nil {
 		return fmt.Errorf("gagal menyimpan TXT: %w", err)
 	}
+
 	fmt.Println("Draft Pantau Bansos berhasil dibuat untuk keyword:", keyword)
 	return nil
 }
@@ -142,18 +182,31 @@ func extractPantauSection(content, heading string) string {
 	if start < 0 {
 		return ""
 	}
+
 	start += len(heading)
 	rest := content[start:]
-	headings := []string{"JUDUL ARTIKEL:", "SEO TITLE:", "META DESCRIPTION:", "FOCUS KEYPHRASE:", "SEO SLUG:", "ISI ARTIKEL (HTML):"}
+
+	headings := []string{
+		"JUDUL ARTIKEL:",
+		"SEO TITLE:",
+		"META DESCRIPTION:",
+		"FOCUS KEYPHRASE:",
+		"SEO SLUG:",
+		"ISI ARTIKEL (HTML):",
+	}
+
 	end := len(rest)
+
 	for _, candidate := range headings {
 		if candidate == heading {
 			continue
 		}
+
 		if i := strings.Index(rest, candidate); i >= 0 && i < end {
 			end = i
 		}
 	}
+
 	return strings.TrimSpace(rest[:end])
 }
 
@@ -162,6 +215,7 @@ func pantauBansosFirstLine(value string) string {
 	if len(lines) == 0 {
 		return ""
 	}
+
 	return strings.TrimSpace(regexp.MustCompile(`\s+`).ReplaceAllString(lines[0], " "))
 }
 
