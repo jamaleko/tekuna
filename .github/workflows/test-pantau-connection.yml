@@ -1,0 +1,21 @@
+name: Test Koneksi Pantau Bansos
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-connection:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Tes koneksi ke WordPress
+        run: |
+          echo "Menguji koneksi WordPress..."
+
+          curl --fail --silent --show-error \
+            --request GET \
+            --header "Authorization: Bearer ${{ secrets.LKAZEX_AUTOPUBLISH_SECRET }}" \
+            "https://lkazex.web.id/wp-json/lkazex/v1/ping"
+
+          echo ""
+          echo "Tes koneksi selesai."
