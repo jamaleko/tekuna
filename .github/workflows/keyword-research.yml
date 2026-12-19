@@ -3,8 +3,8 @@ name: Keyword Research
 on:
   workflow_dispatch:
     inputs:
-      input_url:
-        description: "Signed temporary XLSX download URL from WordPress"
+      file_path:
+        description: "Path XLSX in private keyword-storage repository"
         required: true
         type: string
 
@@ -22,54 +22,56 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      - name: Checkout repository
+      - name: Checkout main repository
         uses: actions/checkout@v4
         with:
           ref: main
+
+      - name: Validate file path
+        env:
+          INPUT_PATH: ${{ inputs.file_path }}
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$INPUT_PATH" =~ ^incoming/[a-f0-9]{32}\.xlsx$ ]]; then
+            echo "::error::Invalid XLSX file path"
+            exit 1
+          fi
+
+      - name: Checkout private storage
+        uses: actions/checkout@v4
+        with:
+          repository: jamaleko/keyword-storage
+          ref: main
+          token: ${{ secrets.KEYWORD_STORAGE_TOKEN }}
+          path: storage
+
+      - name: Copy XLSX
+        env:
+          INPUT_PATH: ${{ inputs.file_path }}
+        run: |
+          set -euo pipefail
+
+          SOURCE="storage/$INPUT_PATH"
+
+          if [[ ! -s "$SOURCE" ]]; then
+            echo "::error::XLSX file not found in private storage"
+            exit 1
+          fi
+
+          mkdir -p keyword-research
+          cp "$SOURCE" keyword-research/input.xlsx
+
+          if ! unzip -t keyword-research/input.xlsx >/dev/null 2>&1; then
+            echo "::error::Downloaded file is not a valid XLSX"
+            exit 1
+          fi
 
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
           go-version: "1.23"
           cache: false
-      
-      - name: Test HTTP connection
-        run: |
-          echo "Testing LKazeX HTTP..."
-          curl --silent --show-error \
-            --output /dev/null \
-            --write-out "HTTP Status: %{http_code}\n" \
-            --max-time 30 \
-            http://lkazex.web.id/
-          
-      - name: Download XLSX
-        env:
-          INPUT_URL: ${{ inputs.input_url }}
-        run: |
-          set -euo pipefail
-
-          if [[ "$INPUT_URL" != http://* && "$INPUT_URL" != https://* ]]; then
-            echo "::error::Invalid download URL"
-            exit 1
-          fi
-
-          mkdir -p keyword-research
-
-          curl --fail --location \
-            --retry 3 \
-            --max-time 180 \
-            --output keyword-research/input.xlsx \
-            "$INPUT_URL"
-
-          if [[ ! -s keyword-research/input.xlsx ]]; then
-            echo "::error::Downloaded XLSX is empty"
-            exit 1
-          fi
-
-          if ! unzip -t keyword-research/input.xlsx >/dev/null 2>&1; then
-            echo "::error::Downloaded file is not a valid XLSX"
-            exit 1
-          fi
 
       - name: Run keyword research
         working-directory: keyword-research
@@ -79,7 +81,6 @@ jobs:
           set -euo pipefail
           go mod download
           go run .
-
           test -s results.json
           python3 -m json.tool results.json >/dev/null
 
@@ -99,7 +100,7 @@ jobs:
             git push origin HEAD:main
           fi
 
-      - name: Cleanup XLSX
+      - name: Cleanup local XLSX
         if: always()
         run: |
           rm -f keyword-research/input.xlsx
