@@ -142,12 +142,15 @@ ISI ARTIKEL (HTML):
 	// Membuat konsep gambar berdasarkan keyword dan judul artikel.
 	imagePrompt := buildPantauBansosImagePrompt(keyword, title)
 
+	// Judul asli ikut dimasukkan ke prompt Pollinations.
+	imagePrompt += " The image must visually represent this article: " +
+		title +
+		". Indonesian social assistance topic. No people, no readable text, no logos."
+
 	params := url.Values{}
 	params.Set("width", "768")
 	params.Set("height", "432")
 	params.Set("seed", strconv.FormatInt(seed, 10))
-	params.Set("nologo", "true")
-	params.Set("safe", "true")
 
 	imageURL := "https://image.pollinations.ai/prompt/" +
 		url.PathEscape(imagePrompt) +
@@ -167,7 +170,9 @@ ISI ARTIKEL (HTML):
 	}
 
 	fmt.Println("Draft Pantau Bansos berhasil dibuat untuk keyword:", keyword)
-	fmt.Println("Konsep gambar:", imagePrompt)
+	fmt.Println("Judul gambar:", title)
+	fmt.Println("Prompt gambar:", imagePrompt)
+	fmt.Println("URL gambar:", imageURL)
 
 	return nil
 }
