@@ -1,4 +1,3 @@
-
 package main
 
 import (
@@ -7,14 +6,20 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"image"
+	"image/color"
+	"image/png"
 	"io"
 	"net/http"
-	"net/url"
 	"os"
 	"regexp"
-	"strconv"
 	"strings"
 	"time"
+)
+
+const (
+	pantauImageFile = "pantau-bansos-image.png"
+	pantauImageURL  = "https://raw.githubusercontent.com/jamaleko/tekuna/main/pantau-bansos-image.png"
 )
 
 // GeneratePantauBansosDraft adalah generator terpisah; prompt RSS tidak disentuh.
@@ -75,7 +80,11 @@ ISI ARTIKEL (HTML):
 		return err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, "https://api.groq.com/openai/v1/chat/completions", bytes.NewReader(body))
+	req, err := http.NewRequest(
+		http.MethodPost,
+		"https://api.groq.com/openai/v1/chat/completions",
+		bytes.NewReader(body),
+	)
 	if err != nil {
 		return err
 	}
@@ -121,108 +130,230 @@ ISI ARTIKEL (HTML):
 	article = strings.ReplaceAll(article, "\r\n", "\n")
 	article = strings.ReplaceAll(article, "\r", "\n")
 
-	title := pantauBansosFirstLine(extractPantauSection(article, "JUDUL ARTIKEL:"))
+	title := pantauBansosFirstLine(
+		extractPantauSection(article, "JUDUL ARTIKEL:"),
+	)
 	if title == "" {
 		return errors.New("hasil AI tidak memiliki JUDUL ARTIKEL")
 	}
 
-	if strings.TrimSpace(extractPantauSection(article, "ISI ARTIKEL (HTML):")) == "" {
+	content := extractPantauSection(article, "ISI ARTIKEL (HTML):")
+	if strings.TrimSpace(content) == "" {
 		return errors.New("hasil AI tidak memiliki ISI ARTIKEL (HTML)")
 	}
 
-	// Seed berbeda berdasarkan keyword dan judul artikel.
-	seedSource := strings.ToLower(keyword + "|" + title)
-	seedHash := sha256.Sum256([]byte(seedSource))
+	// Menentukan tulisan kategori dari keyword dan judul.
+	category := pantauBansosCategory(keyword, title)
 
-	seed := int64(uint32(seedHash[0])<<24 |
-		uint32(seedHash[1])<<16 |
-		uint32(seedHash[2])<<8 |
-		uint32(seedHash[3]))
-
-	// Membuat konsep gambar berdasarkan keyword dan judul artikel.
-	imagePrompt := buildPantauBansosImagePrompt(keyword, title)
-
-	// Judul asli ikut dimasukkan ke prompt Pollinations.
-	imagePrompt += " The image must visually represent this article: " +
-		title +
-		". Indonesian social assistance topic. No people, no readable text, no logos."
-
-	params := url.Values{}
-	params.Set("width", "768")
-	params.Set("height", "432")
-	params.Set("seed", strconv.FormatInt(seed, 10))
-
-	imageURL := "https://image.pollinations.ai/prompt/" +
-		url.PathEscape(imagePrompt) +
-		"?" + params.Encode()
+	// Membuat gambar PNG langsung menggunakan Go.
+	if err := createPantauBansosImage(category, pantauImageFile); err != nil {
+		return fmt.Errorf("gagal membuat gambar kategori: %w", err)
+	}
 
 	output := pantauBansosBlock("JUDUL ARTIKEL", title)
 	output += pantauBansosBlock("SEO TITLE", pantauBansosFirstLine(extractPantauSection(article, "SEO TITLE:")))
 	output += pantauBansosBlock("META DESCRIPTION", pantauBansosFirstLine(extractPantauSection(article, "META DESCRIPTION:")))
 	output += pantauBansosBlock("FOCUS KEYPHRASE", pantauBansosFirstLine(extractPantauSection(article, "FOCUS KEYPHRASE:")))
 	output += pantauBansosBlock("SEO SLUG", pantauBansosFirstLine(extractPantauSection(article, "SEO SLUG:")))
-	output += pantauBansosBlock("LINK GAMBAR", imageURL)
+	output += pantauBansosBlock("LINK GAMBAR", pantauImageURL)
 	output += pantauBansosBlock("LINK SUMBER", "https://kemensos.go.id/")
-	output += pantauBansosBlock("ISI ARTIKEL (HTML)", extractPantauSection(article, "ISI ARTIKEL (HTML):"))
+	output += pantauBansosBlock("ISI ARTIKEL (HTML)", content)
 
 	if err := os.WriteFile("pantau-bansos-draft.txt", []byte(output), 0644); err != nil {
 		return fmt.Errorf("gagal menyimpan TXT: %w", err)
 	}
 
-	fmt.Println("Draft Pantau Bansos berhasil dibuat untuk keyword:", keyword)
-	fmt.Println("Judul gambar:", title)
-	fmt.Println("Prompt gambar:", imagePrompt)
-	fmt.Println("URL gambar:", imageURL)
+	fmt.Println("Draft Pantau Bansos berhasil dibuat.")
+	fmt.Println("Keyword:", keyword)
+	fmt.Println("Judul:", title)
+	fmt.Println("Kategori gambar:", category)
+	fmt.Println("File gambar:", pantauImageFile)
+	fmt.Println("URL gambar:", pantauImageURL)
 
 	return nil
 }
 
-// buildPantauBansosImagePrompt memilih konsep visual sesuai topik artikel.
-func buildPantauBansosImagePrompt(keyword, title string) string {
+// Menentukan kategori berdasarkan keyword Bank Ide Artikel.
+func pantauBansosCategory(keyword, title string) string {
 	text := strings.ToLower(keyword + " " + title)
 
 	switch {
-	case strings.Contains(text, "bpnt"),
-		strings.Contains(text, "sembako"),
-		strings.Contains(text, "bantuan pangan"),
-		strings.Contains(text, "pangan non tunai"):
-
-		return "Realistic editorial still life photograph of Indonesian food assistance groceries: bags of rice, eggs, cooking oil, sugar and other staple foods arranged neatly on a table. Close-up composition, objects fill the frame, natural indoor lighting, no people, no scenery, no readable text, no logos."
-
-	case strings.Contains(text, "pkh"),
-		strings.Contains(text, "program keluarga harapan"),
-		strings.Contains(text, "keluarga penerima"),
-		strings.Contains(text, "ibu hamil"),
-		strings.Contains(text, "anak sekolah"):
-
-		return "Realistic editorial still life photograph of family assistance necessities on a desk: school books, notebooks, pencils, school bag, family documents and a folder. Indonesian public social assistance context, close-up composition, natural indoor lighting, no people, no scenery, no readable text, no logos."
-
-	case strings.Contains(text, "dtsen"),
-		strings.Contains(text, "desil"),
-		strings.Contains(text, "data tunggal"),
-		strings.Contains(text, "data sosial"):
-
-		return "Realistic editorial photograph of a computer monitor displaying generic social welfare data charts and household statistics, with paperwork and folders on an office desk. Close-up composition, Indonesian public service office atmosphere, natural indoor lighting, no people, no scenery, no readable text, no logos."
-
 	case strings.Contains(text, "pbi"),
 		strings.Contains(text, "jkn"),
-		strings.Contains(text, "bpjs kesehatan"),
-		strings.Contains(text, "jaminan kesehatan"):
+		strings.Contains(text, "bpjs kesehatan"):
+		return "PBI JKN"
 
-		return "Realistic editorial still life photograph of a generic health insurance membership card, medical administration documents, a folder and a stethoscope on a clean office desk. Indonesian public healthcare assistance context, close-up composition, natural indoor lighting, no people, no scenery, no readable text, no logos."
+	case strings.Contains(text, "dtsen"):
+		return "DTSEN"
+
+	case strings.Contains(text, "desil"):
+		return "DESIL BANSOS"
+
+	case strings.Contains(text, "pencairan"),
+		strings.Contains(text, "cair"),
+		strings.Contains(text, "jadwal penyaluran"):
+		return "PENCAIRAN BANSOS"
+
+	case strings.Contains(text, "pkh"),
+		strings.Contains(text, "program keluarga harapan"):
+		return "PKH"
+
+	case strings.Contains(text, "bpnt"),
+		strings.Contains(text, "sembako"),
+		strings.Contains(text, "bantuan pangan"):
+		return "BPNT"
 
 	case strings.Contains(text, "cek bansos"),
-		strings.Contains(text, "cara cek"),
 		strings.Contains(text, "cek penerima"),
-		strings.Contains(text, "status penerima"),
-		strings.Contains(text, "bantuan 600"),
-		strings.Contains(text, "nominal bantuan"):
-
-		return "Realistic editorial photograph of a laptop screen showing a generic social assistance eligibility checking website with simple tables and forms, beside a paper application form and calculator on an office desk. Close-up composition, Indonesian public service office atmosphere, no people, no scenery, no logos, no watermark."
+		strings.Contains(text, "cara cek"),
+		strings.Contains(text, "mengecek"),
+		strings.Contains(text, "status penerima"):
+		return "CEK BANSOS"
 
 	default:
+		return "CEK BANSOS"
+	}
+}
 
-		return "Realistic editorial still life photograph of Indonesian social assistance administration documents, a blank aid application form, folders, paperwork, calculator and laptop on an office desk. Close-up composition, objects fill the frame, natural indoor lighting, no people, no scenery, no readable text, no logos."
+// Membuat PNG 1200 x 630 dengan tulisan kategori yang pasti benar.
+func createPantauBansosImage(label, filename string) error {
+	const width = 1200
+	const height = 630
+
+	img := image.NewRGBA(image.Rect(0, 0, width, height))
+
+	// Latar belakang gradasi biru.
+	for y := 0; y < height; y++ {
+		for x := 0; x < width; x++ {
+			t := float64(x+y) / float64(width+height)
+
+			r := uint8(12 + 12*t)
+			g := uint8(48 + 35*t)
+			b := uint8(105 + 65*t)
+
+			img.SetRGBA(x, y, color.RGBA{
+				R: r,
+				G: g,
+				B: b,
+				A: 255,
+			})
+		}
+	}
+
+	// Garis dekoratif bagian atas dan bawah.
+	drawPantauRect(img, 0, 0, width, 12, color.RGBA{R: 48, G: 190, B: 220, A: 255})
+	drawPantauRect(img, 0, height-12, width, height, color.RGBA{R: 48, G: 190, B: 220, A: 255})
+
+	// Garis pembatas dekoratif.
+	drawPantauRect(img, 430, 190, 770, 198, color.RGBA{R: 100, G: 210, B: 230, A: 255})
+
+	// Tulisan kategori.
+	drawPantauText(img, label)
+
+	file, err := os.Create(filename)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+
+	if err := png.Encode(file, img); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func drawPantauRect(img *image.RGBA, x1, y1, x2, y2 int, c color.RGBA) {
+	for y := y1; y < y2; y++ {
+		for x := x1; x < x2; x++ {
+			if image.Pt(x, y).In(img.Bounds()) {
+				img.SetRGBA(x, y, c)
+			}
+		}
+	}
+}
+
+// Font bitmap 5x7 sehingga tidak membutuhkan font atau library tambahan.
+var pantauFont = map[rune][]string{
+	'A': {"01110", "10001", "10001", "11111", "10001", "10001", "10001"},
+	'B': {"11110", "10001", "10001", "11110", "10001", "10001", "11110"},
+	'C': {"01111", "10000", "10000", "10000", "10000", "10000", "01111"},
+	'D': {"11110", "10001", "10001", "10001", "10001", "10001", "11110"},
+	'E': {"11111", "10000", "10000", "11110", "10000", "10000", "11111"},
+	'F': {"11111", "10000", "10000", "11110", "10000", "10000", "10000"},
+	'G': {"01111", "10000", "10000", "10111", "10001", "10001", "01111"},
+	'H': {"10001", "10001", "10001", "11111", "10001", "10001", "10001"},
+	'I': {"11111", "00100", "00100", "00100", "00100", "00100", "11111"},
+	'J': {"00111", "00010", "00010", "00010", "10010", "10010", "01100"},
+	'K': {"10001", "10010", "10100", "11000", "10100", "10010", "10001"},
+	'L': {"10000", "10000", "10000", "10000", "10000", "10000", "11111"},
+	'M': {"10001", "11011", "10101", "10101", "10001", "10001", "10001"},
+	'N': {"10001", "11001", "10101", "10011", "10001", "10001", "10001"},
+	'O': {"01110", "10001", "10001", "10001", "10001", "10001", "01110"},
+	'P': {"11110", "10001", "10001", "11110", "10000", "10000", "10000"},
+	'Q': {"01110", "10001", "10001", "10001", "10101", "10010", "01101"},
+	'R': {"11110", "10001", "10001", "11110", "10100", "10010", "10001"},
+	'S': {"01111", "10000", "10000", "01110", "00001", "00001", "11110"},
+	'T': {"11111", "00100", "00100", "00100", "00100", "00100", "00100"},
+	'U': {"10001", "10001", "10001", "10001", "10001", "10001", "01110"},
+	'V': {"10001", "10001", "10001", "10001", "10001", "01010", "00100"},
+	'W': {"10001", "10001", "10001", "10101", "10101", "10101", "01010"},
+	'X': {"10001", "10001", "01010", "00100", "01010", "10001", "10001"},
+	'Y': {"10001", "10001", "01010", "00100", "00100", "00100", "00100"},
+	'Z': {"11111", "00001", "00010", "00100", "01000", "10000", "11111"},
+}
+
+func drawPantauText(img *image.RGBA, text string) {
+	const maxWidth = 1040
+	const glyphWidth = 5
+	const spacing = 1
+
+	runes := []rune(strings.ToUpper(text))
+	if len(runes) == 0 {
+		return
+	}
+
+	scale := maxWidth / (len(runes) * (glyphWidth + spacing))
+	if scale > 20 {
+		scale = 20
+	}
+	if scale < 1 {
+		scale = 1
+	}
+
+	totalWidth := len(runes) * (glyphWidth + spacing) * scale
+	startX := (1200 - totalWidth) / 2
+	startY := (630 - 7*scale) / 2 + 35
+
+	white := color.RGBA{R: 255, G: 255, B: 255, A: 255}
+
+	for i, char := range runes {
+		glyph, ok := pantauFont[char]
+		if !ok {
+			continue
+		}
+
+		offsetX := startX + i*(glyphWidth+spacing)*scale
+
+		for row, line := range glyph {
+			for col, bit := range line {
+				if bit != '1' {
+					continue
+				}
+
+				x1 := offsetX + col*scale
+				y1 := startY + row*scale
+
+				drawPantauRect(
+					img,
+					x1,
+					y1,
+					x1+scale,
+					y1+scale,
+					white,
+				)
+			}
+		}
 	}
 }
 
@@ -271,3 +402,6 @@ func pantauBansosFirstLine(value string) string {
 func pantauBansosBlock(label, content string) string {
 	return "====================\n" + label + "\n====================\n" + strings.TrimSpace(content) + "\n\n"
 }
+
+// Memastikan import crypto/sha256 tetap tersedia untuk seed jika dibutuhkan.
+var _ = sha256.Sum256
