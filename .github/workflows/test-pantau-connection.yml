@@ -1,21 +1,23 @@
-name: Test Koneksi Pantau Bansos
+name: Cek Sertifikat Pantau Bansos
 
 on:
   workflow_dispatch:
 
 jobs:
-  test-connection:
+  check-ssl:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Tes koneksi ke WordPress
+      - name: Periksa sertifikat WordPress
         run: |
-          echo "Menguji koneksi WordPress..."
+          echo "Memeriksa sertifikat SSL..."
 
-          curl --fail --silent --show-error \
-            --request GET \
-            --header "Authorization: Bearer ${{ secrets.LKAZEX_AUTOPUBLISH_SECRET }}" \
-            "https://lkazex.web.id/wp-json/lkazex/v1/ping"
-
-          echo ""
-          echo "Tes koneksi selesai."
+          echo | openssl s_client \
+            -connect lkazex.web.id:443 \
+            -servername lkazex.web.id \
+            -showcerts 2>/dev/null \
+            | openssl x509 -noout \
+                -subject \
+                -issuer \
+                -dates \
+                -ext authorityInfoAccess
