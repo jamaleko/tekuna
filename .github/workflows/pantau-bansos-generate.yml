@@ -54,6 +54,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pantau-bansos-draft.txt
+          git add pantau-bansos-draft.txt pantau-bansos-image.png
           git commit -m "Generate Pantau Bansos article draft" || echo "Tidak ada perubahan untuk disimpan."
           git push
