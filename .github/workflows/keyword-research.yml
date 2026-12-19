@@ -39,8 +39,8 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [[ "$INPUT_URL" != https://* ]]; then
-            echo "::error::Download URL must use HTTPS"
+          if [[ "$INPUT_URL" != http://* && "$INPUT_URL" != https://* ]]; then
+            echo "::error::Invalid download URL"
             exit 1
           fi
 
