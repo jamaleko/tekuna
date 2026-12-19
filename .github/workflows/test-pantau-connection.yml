@@ -26,7 +26,12 @@ jobs:
             yr2.pem
 
           cat /etc/ssl/certs/ca-certificates.crt yr2.pem > custom-ca.pem
-
+      - name: Periksa rantai SSL
+        run: |
+          echo | openssl s_client \
+            -connect lkazex.web.id:443 \
+            -servername lkazex.web.id \
+            -showcerts 2>&1
       - name: Tes REST API WordPress
         run: |
           echo "Menguji koneksi WordPress..."
