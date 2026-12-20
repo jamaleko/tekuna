@@ -1,12 +1,24 @@
 {
-  "generated_at": "2026-12-19T13:38:13Z",
-  "total": 12,
+  "generated_at": "2026-12-20T13:42:55Z",
+  "total": 11,
   "new": 0,
-  "used": 12,
+  "used": 11,
   "results": [
     {
       "title": "Judul dari URL: setelah el nino datanglah la nina bmkg ungkap dampaknya ke ri",
       "link": "https://www.kompas.com/sains/read/2026/12/18/130000123/setelah-el-nino-datanglah-la-nina-bmkg-ungkap-dampaknya-ke-ri",
+      "used": true,
+      "status": "pernah diproses"
+    },
+    {
+      "title": "Judul dari URL: puncak hujan meteor geminid 13 14 desember 2026 bisa muncul 150 meteor per",
+      "link": "https://www.kompas.com/sains/read/2026/12/06/185427223/puncak-hujan-meteor-geminid-13-14-desember-2026-bisa-muncul-150-meteor-per",
+      "used": true,
+      "status": "pernah diproses"
+    },
+    {
+      "title": "Judul dari URL: evolusi sepatu lari mengenal teknologi di adidas evo sl 2",
+      "link": "https://www.kompas.com/sains/read/2026/12/03/214828823/evolusi-sepatu-lari-mengenal-teknologi-di-adidas-evo-sl-2",
       "used": true,
       "status": "pernah diproses"
     },
@@ -55,24 +67,6 @@
     {
       "title": "China Bangun Pulau Buatan Raksasa, Cara dan Dampaknya Jadi Sorotan",
       "link": "https://inet.detik.com/science/d-8802404/china-bangun-pulau-buatan-raksasa-cara-dan-dampaknya-jadi-sorotan",
-      "used": true,
-      "status": "pernah diproses"
-    },
-    {
-      "title": "NASA Mau Terbangkan Stroberi, Kemangi, dan Mentimun ke Mars, Buat Apa Ya?",
-      "link": "https://inet.detik.com/science/d-8801325/nasa-mau-terbangkan-stroberi-kemangi-dan-mentimun-ke-mars-buat-apa-ya",
-      "used": true,
-      "status": "pernah diproses"
-    },
-    {
-      "title": "Bukan Mistis, Tebing Bengkulu Bisa Berubah atau Hilang Akibat Longsor",
-      "link": "https://inet.detik.com/science/d-8801412/bukan-mistis-tebing-bengkulu-bisa-berubah-atau-hilang-akibat-longsor",
-      "used": true,
-      "status": "pernah diproses"
-    },
-    {
-      "title": "Batuan di Tebing Bengkulu Mungkin Simpan Jejak Purba, Seberapa Tua?",
-      "link": "https://inet.detik.com/science/d-8801411/batuan-di-tebing-bengkulu-mungkin-simpan-jejak-purba-seberapa-tua",
       "used": true,
       "status": "pernah diproses"
     }
