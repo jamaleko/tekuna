@@ -1316,7 +1316,7 @@ for _, item := range priorityItems {
 
  re :=
   regexp.MustCompile(
-   `(?is)JUDUL\s*:\s*(.*?)\s*ISI\s*:\s*(.*)`,
+   `(?is)JUDUL\s*:\s*(.*?)\s*SEO TITLE\s*:.*?\s*META DESCRIPTION\s*:.*?\s*FOCUS KEYPHRASE\s*:.*?\s*SEO SLUG\s*:.*?\s*ISI\s*:\s*(.*)`,
   )
 
  matches :=
