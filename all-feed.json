@@ -1,72 +1,78 @@
 {
-  "generated_at": "2026-12-20T13:42:55Z",
-  "total": 11,
-  "new": 0,
-  "used": 11,
+  "generated_at": "2026-12-24T03:46:09Z",
+  "total": 12,
+  "new": 2,
+  "used": 10,
   "results": [
     {
-      "title": "Judul dari URL: setelah el nino datanglah la nina bmkg ungkap dampaknya ke ri",
-      "link": "https://www.kompas.com/sains/read/2026/12/18/130000123/setelah-el-nino-datanglah-la-nina-bmkg-ungkap-dampaknya-ke-ri",
+      "title": "Judul dari URL: sempat dinyatakan punah ikan belida lopis berhasil dikembangbiakkan",
+      "link": "https://www.kompas.com/sains/read/2026/12/23/075300923/sempat-dinyatakan-punah-ikan-belida-lopis-berhasil-dikembangbiakkan",
+      "used": false,
+      "status": "baru"
+    },
+    {
+      "title": "Judul dari URL: laba laba bermotif songket spesies baru yang ditemukan di kalimantan",
+      "link": "https://www.kompas.com/sains/read/2026/12/22/200319323/laba-laba-bermotif-songket-spesies-baru-yang-ditemukan-di-kalimantan",
       "used": true,
       "status": "pernah diproses"
     },
     {
-      "title": "Judul dari URL: puncak hujan meteor geminid 13 14 desember 2026 bisa muncul 150 meteor per",
-      "link": "https://www.kompas.com/sains/read/2026/12/06/185427223/puncak-hujan-meteor-geminid-13-14-desember-2026-bisa-muncul-150-meteor-per",
+      "title": "Heboh! Ikan Raksasa Sebesar Manusia Muncul di Waduk",
+      "link": "https://inet.detik.com/science/d-8811712/heboh-ikan-raksasa-sebesar-manusia-muncul-di-waduk",
       "used": true,
       "status": "pernah diproses"
     },
     {
-      "title": "Judul dari URL: evolusi sepatu lari mengenal teknologi di adidas evo sl 2",
-      "link": "https://www.kompas.com/sains/read/2026/12/03/214828823/evolusi-sepatu-lari-mengenal-teknologi-di-adidas-evo-sl-2",
+      "title": "Perilaku Unik Rusa Kutub, Saat Terancam Langsung Bergerak Tawaf",
+      "link": "https://inet.detik.com/science/d-8811448/perilaku-unik-rusa-kutub-saat-terancam-langsung-bergerak-tawaf",
+      "used": false,
+      "status": "baru"
+    },
+    {
+      "title": "SpaceX Cetak Sejarah, 2 Bagian Roket Raksasa Starship Berhasil Ditangkap",
+      "link": "https://inet.detik.com/science/d-8810193/spacex-cetak-sejarah-2-bagian-roket-raksasa-starship-berhasil-ditangkap",
       "used": true,
       "status": "pernah diproses"
     },
     {
-      "title": "Incursion di Avengers: Doomsday, Bisakah Semesta Saling Bertabrakan?",
-      "link": "https://inet.detik.com/science/d-8804806/incursion-di-avengers-doomsday-bisakah-semesta-saling-bertabrakan",
+      "title": "Danau Tertinggi di Dunia Menyusut, Ekosistem Terancam",
+      "link": "https://inet.detik.com/science/d-8809762/danau-tertinggi-di-dunia-menyusut-ekosistem-terancam",
       "used": true,
       "status": "pernah diproses"
     },
     {
-      "title": "Google Minta Izin Mau Lepas 64 Juta Nyamuk Jantan",
-      "link": "https://inet.detik.com/science/d-8804348/google-minta-izin-mau-lepas-64-juta-nyamuk-jantan",
+      "title": "Fenomena Supermoon Jelang Natal, Warga Pesisir Waspada Banjir Rob",
+      "link": "https://inet.detik.com/science/d-8809291/fenomena-supermoon-jelang-natal-warga-pesisir-waspada-banjir-rob",
       "used": true,
       "status": "pernah diproses"
     },
     {
-      "title": "Puluhan Tahun Disimpan, Batu Ini Ternyata Harta Karun Tata Surya",
-      "link": "https://inet.detik.com/science/d-8803677/puluhan-tahun-disimpan-batu-ini-ternyata-harta-karun-tata-surya",
+      "title": "Hari Ini Puncak Solstis 22 Desember, Durasi Siang Terpanjang dalam Setahun",
+      "link": "https://inet.detik.com/science/d-8808951/hari-ini-puncak-solstis-22-desember-durasi-siang-terpanjang-dalam-setahun",
       "used": true,
       "status": "pernah diproses"
     },
     {
-      "title": "Kisah Pohon Paling Kesepian di Dunia, Bertahan 300 Tahun di Sahara",
-      "link": "https://inet.detik.com/science/d-8803215/kisah-pohon-paling-kesepian-di-dunia-bertahan-300-tahun-di-sahara",
+      "title": "Starship Flight 16 Akhirnya Berhasil Meluncur, SpaceX Siap Cetak Sejarah",
+      "link": "https://inet.detik.com/science/d-8808444/starship-flight-16-akhirnya-berhasil-meluncur-spacex-siap-cetak-sejarah",
       "used": true,
       "status": "pernah diproses"
     },
     {
-      "title": "BRIN Siapkan Satelit NEO-1 Meluncur 2027, Bawa Kamera Resolusi 5 Meter",
-      "link": "https://inet.detik.com/science/d-8803181/brin-siapkan-satelit-neo-1-meluncur-2027-bawa-kamera-resolusi-5-meter",
+      "title": "Mengenal Fenomena Solstis 22 Desember, Kepercayaan, Ritual, dan Faktanya",
+      "link": "https://inet.detik.com/science/d-8808121/mengenal-fenomena-solstis-22-desember-kepercayaan-ritual-dan-faktanya",
       "used": true,
       "status": "pernah diproses"
     },
     {
-      "title": "Kapal Harta Karun Penuh Emas Ditemukan Tersembunyi di Balik Gurun",
-      "link": "https://inet.detik.com/science/d-8802635/kapal-harta-karun-penuh-emas-ditemukan-tersembunyi-di-balik-gurun",
+      "title": "DNA Biji Melon Berusia 900 Tahun Ungkap Rasanya, Beda dengan yang Sekarang",
+      "link": "https://inet.detik.com/science/d-8807793/dna-biji-melon-berusia-900-tahun-ungkap-rasanya-beda-dengan-yang-sekarang",
       "used": true,
       "status": "pernah diproses"
     },
     {
-      "title": "Game GTA 6 Bikin Orang Jadi Kriminal? Ini Hasil Studi Ilmiah",
-      "link": "https://inet.detik.com/science/d-8802454/game-gta-6-bikin-orang-jadi-kriminal-ini-hasil-studi-ilmiah",
-      "used": true,
-      "status": "pernah diproses"
-    },
-    {
-      "title": "China Bangun Pulau Buatan Raksasa, Cara dan Dampaknya Jadi Sorotan",
-      "link": "https://inet.detik.com/science/d-8802404/china-bangun-pulau-buatan-raksasa-cara-dan-dampaknya-jadi-sorotan",
+      "title": "Fenomena Solstis 22 Desember 2026 Titik Balik Matahari, Apa yang Terjadi?",
+      "link": "https://inet.detik.com/science/d-8807621/fenomena-solstis-22-desember-2026-titik-balik-matahari-apa-yang-terjadi",
       "used": true,
       "status": "pernah diproses"
     }
