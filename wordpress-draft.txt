@@ -1,62 +1,65 @@
 ========================================
 JUDUL ARTIKEL
 ========================================
-Ikan Arapaima Raksasa di Thailand: Penampakan Mengejutkan di Waduk Khao Laem
+Belida Lopis Bangkit Kembali: Keberhasilan Budidaya di Konservasi Indonesia
 
 ========================================
 SEO TITLE
 ========================================
-Ikan Arapaima Raksasa di Thailand Bikin Heboh
+Belida Lopis Berhasil Dibudidayakan, Harapan Baru untuk Spesies Terancam
 
 ========================================
 META DESCRIPTION
 ========================================
-Penampakan ikan arapaima raksasa di Waduk Khao Laem, Thailand, memicu kehebohan dan kekhawatiran akan dampak ekologisnya. Simak detailnya.
+Setelah sempat dinyatakan punah, belida lopis berhasil dibudidayakan di TMII. Kolaborasi JSN dan BRIN buka peluang pemulihan populasi di alam liar.
 
 ========================================
 FOCUS KEYPHRASE
 ========================================
-ikan arapaima raksasa di Thailand
+belida lopis
 
 ========================================
 SEO SLUG
 ========================================
-ikan-arapaima-raksasa-thailand
+belida-lopis-budidaya-konservasi
 
 ========================================
 LINK GAMBAR
 ========================================
-https://awsimages.detik.net.id/api/wm/2026/12/24/ikan-arapaima-raksasa-di-thailand-1798075710577_169.jpeg
+https://asset.kompas.com/data/photo/2026/12/23/6b2b1938dcd97.jpg
 
 ========================================
 LINK SUMBER
 ========================================
-https://inet.detik.com/science/d-8811712/heboh-ikan-raksasa-sebesar-manusia-muncul-di-waduk
+https://www.kompas.com/sains/read/2026/12/23/075300923/sempat-dinyatakan-punah-ikan-belida-lopis-berhasil-dikembangbiakkan
 
 ========================================
 ISI ARTIKEL (HTML)
 ========================================
 
-<h2>Penampakan Mengejutkan di Waduk Khao Laem</h2>
-<p>Ikan arapaima raksasa di Thailand muncul di Waduk Khao Laem, memicu kehebohan di media sosial. Pada akhir Desember 2026, foto seorang pria berbaring di samping ikan sepanjang tiga meter tersebar luas di platform Facebook, Instagram, dan Twitter. Gambar tersebut menampilkan perbandingan ukuran yang jelas: tubuh ikan hampir menyamai tinggi manusia dewasa, membuat netizen berbondong‑bondong menebak asal‑usul makhluk air yang luar biasa ini.</p>
-<p>Pengunggah foto, seorang warga lokal yang menggunakan nama akun Tom Khaolaem, menambahkan bahwa ia yakin masih ada beberapa ekor arapaima lain yang menghuni perairan waduk tersebut. Ia juga berspekulasi bahwa ikan‑ikan itu telah hidup selama bertahun‑tahun, memungkinkan mereka tumbuh hingga ukuran yang kini terlihat.</p>
+<h2>Belida lopis kembali bangkit setelah berhasil dibudidayakan di fasilitas konservasi Indonesia</h2>
+<p>Belida lopis kembali bangkit setelah berhasil dibudidayakan di fasilitas konservasi Indonesia, menandai babak baru bagi spesies yang sempat dinyatakan punah. Keberhasilan ini tidak hanya menjadi berita baik bagi dunia ilmiah, tetapi juga memberi harapan nyata bagi upaya pemulihan keanekaragaman hayati perairan tawar Nusantara.</p>
 
-<h2>Ciri‑ciri dan Keunikan Arapaima</h2>
-<p>Arapaima, atau dikenal juga sebagai paiche, merupakan salah satu ikan air tawar terbesar di dunia. Aslinya berasal dari lembah Sungai Amazon di Amerika Selatan, khususnya wilayah Brasil dan Peru. Menurut Smithsonian's National Zoo and Conservation Biology Institute, arapaima dapat mencapai panjang tiga meter dan berat hingga 200 kilogram, serta memiliki harapan hidup sekitar dua puluh tahun.</p>
-<p>Keunikan paling menonjol adalah kemampuan bernapas langsung dari udara. Arapaima memiliki organ pernapasan tambahan berupa gelembung renang yang berfungsi menyerupai paru‑paru, memungkinkan mereka mengambang di permukaan untuk menghirup oksigen. Adaptasi ini memberi keunggulan kompetitif di perairan dengan kadar oksigen rendah, tempat banyak spesies lain kesulitan bertahan.</p>
-<p>Selain itu, arapaima adalah predator ambisius. Mulutnya yang lebar dapat menyedot mangsa berukuran kecil hingga menengah, termasuk ikan, serangga, burung air, bahkan mamalia kecil yang berada di permukaan. Kebiasaan berburu ini menjadikan arapaima pemangsa puncak di ekosistem asalnya.</p>
+<h2>Kolaborasi lintas lembaga menghasilkan penetasan telur pertama</h2>
+<p>Jagat Satwa Nusantara (JSN) bersama Badan Riset dan Inovasi Nasional (BRIN) mengumumkan keberhasilan penetasan telur belida lopis pada Selasa (22/12/2026). Penetasan tersebut dilakukan di program pengembangbiakan berbasis riset yang dilaksanakan di Dunia Air Tawar, Jagat Satwa Nusantara, Taman Mini Indonesia Indah (TMII), Jakarta. Kerja sama ini melibatkan tim ahli zoologi, ahli biologi perairan, serta teknisi pemeliharaan yang berpengalaman dalam penangkaran ikan purba.</p>
 
-<h2>Dampak Ekologis di Waduk Thailand</h2>
-<p>Keberadaan arapaima di luar habitat alami menimbulkan pertanyaan serius tentang potensi gangguan ekosistem. Sebagai spesies asing, arapaima dapat bersaing dengan ikan lokal untuk sumber makanan, mengubah struktur rantai makanan, dan bahkan menurunkan populasi spesies endemik. Predasi intensifnya dapat mengurangi keberagaman hayati, terutama jika populasi arapaima berhasil berkembang biak secara cepat.</p>
-<p>Waduk Khao Laem, yang terletak di Provinsi Kanchanaburi, berfungsi sebagai sumber air irigasi, rekreasi, dan habitat bagi berbagai spesies ikan air tawar. Jika arapaima berhasil menetap, tekanan predasi dapat mengganggu keseimbangan nutrisi dan memicu perubahan kualitas air, misalnya peningkatan bahan organik yang tidak terdegradasi karena hilangnya pemangsa alami.</p>
+<h2>Kenapa belida lopis sulit dibudidayakan?</h2>
+<p>Belida lopis bukanlah ikan yang mudah dipelihara di penangkaran. Karakteristik reproduksi yang khusus, pertumbuhan yang relatif lambat, serta tingkat kelangsungan hidup larva yang rendah menjadi tantangan utama. Selain itu, ikan ini membutuhkan kondisi air dengan kadar oksigen yang cukup, sekaligus kemampuan untuk menghirup udara langsung dari permukaan. Semua faktor tersebut membuat proses penetasan dan pembesaran larva menjadi proses yang memerlukan pemantauan intensif.</p>
 
-<h2>Reaksi Publik dan Tindakan Pemerintah</h2>
-<p>Setelah foto viral, netizen mengajukan berbagai pertanyaan: Bagaimana ikan Amazon ini bisa berada di Thailand? Apakah ada risiko bagi nelayan lokal? Pemerintah Thailand, melalui Departemen Perikanan, menerima desakan untuk melakukan survei menyeluruh. Menurut laporan MGR Online, otoritas berencana mengirim tim ahli guna mengidentifikasi jumlah arapaima yang ada, menilai potensi perkembangbiakan, serta mengevaluasi dampak ekologisnya.</p>
-<p>Beberapa kelompok lingkungan menekankan pentingnya tindakan cepat. Mereka mengingatkan bahwa kegagalan mengendalikan spesies invasif dapat berakibat pada kerusakan ekosistem yang sulit dipulihkan. Di sisi lain, sebagian warga melihat peluang ekonomi, misalnya pengembangan ekowisata atau budidaya ikan arapaima yang kini menjadi komoditas bernilai tinggi di pasar internasional.</p>
+<h2>Strategi riset yang diterapkan</h2>
+<p>Tim peneliti BRIN mengadopsi pendekatan berbasis ilmu fisiologi ikan serta teknik pemijahan buatan. Telur yang diambil dari induk betina diperlakukan dengan suhu dan pH yang disesuaikan secara ketat, sementara larva yang menetas dipindahkan ke akuarium khusus dengan aliran air lembut dan vegetasi tiruan. Selama tiga bulan pertama, larva diberi pakan mikroorganisme kaya protein, kemudian secara bertahap dialihkan ke pakan alami seperti cacing sutra dan udang kecil.</p>
 
-<h2>Masa Depan Populasi Arapaima di Luar Habitat Aslinya</h2>
-<p>Jika arapaima berhasil beradaptasi di Waduk Khao Laem, skenario terburuk adalah penyebaran ke perairan lain di wilayah tersebut. Tanpa predator alami, pertumbuhan populasi dapat melaju cepat, memperparah tekanan pada spesies lokal. Sebaliknya, upaya pengendalian—seperti penangkapan selektif atau pemasangan jaring anti‑invasif—dapat membatasi penyebaran dan memberi waktu bagi ekosistem untuk menyesuaikan diri.</p>
-<p>Penelitian lebih lanjut diperlukan untuk memahami faktor‑faktor yang memungkinkan arapaima bertahan di perairan tropis Asia Tenggara. Apakah suhu air, tingkat oksigen, atau ketersediaan makanan menjadi penentu utama? Data ilmiah ini akan menjadi dasar kebijakan pengelolaan perairan yang lebih efektif di masa depan.</p>
+<h2>Peran habitat alami dalam keberhasilan penangkaran</h2>
+<p>Walaupun penetasan berhasil di lingkungan buatan, peneliti menekankan pentingnya meniru kondisi habitat alami belida lopis. Ikan ini biasanya menghuni sungai-sungai berarus tenang, rawa, dan dataran banjir dengan vegetasi lebat. Oleh karena itu, akuarium penangkaran dilengkapi dengan akar pohon tiruan, batang kayu, serta tanaman air yang memungkinkan ikan bergerak bebas dan mengembangkan perilaku alami, termasuk kemampuan berenang maju dan mundur menggunakan sirip anal yang memanjang.</p>
 
-<h2>Kesimpulan</h2>
-<p>Penampakan ikan arapaima raksasa di Thailand bukan sekadar fenomena viral semata; ia membuka diskusi penting tentang invasi spesies, keseimbangan ekosistem, dan tanggung jawab manusia dalam mengelola sumber daya alam. Sementara foto pria yang berbaring di samping ikan tersebut terus menjadi bahan perbincangan, langkah konkret dari pihak berwenang akan menentukan apakah arapaima menjadi ancaman permanen atau dapat dikelola secara berkelanjutan. Apa pun hasilnya, peristiwa ini mengingatkan kita bahwa alam selalu memiliki cara untuk mengejutkan, dan kesiapan kita dalam meresponsnya menjadi kunci keberlanjutan lingkungan.</p>
+<h2>Sejarah panjang belida lopis dan ancaman kepunahan</h2>
+<p>Belida lopis (Chitala lopis) termasuk dalam keluarga Notopteridae dan ordo Osteoglossiformes, kelompok ikan purba yang memiliki jejak evolusi sejak jutaan tahun lalu. Secara fisik, ikan ini memiliki tubuh pipih menyerupai bilah pisau, warna keperakan hingga perunggu, serta mulut lebar yang menandakan peranannya sebagai predator aktif pada malam hari. Dalam literatur, belida lopis dapat tumbuh hingga 1,5 meter, menjadikannya salah satu ikan terbesar di ekosistem perairan tawar Asia Tenggara.</p>
+
+<h2>Faktor-faktor yang menyebabkan status punah semula</h2>
+<p>Penelitian awal pada abad ke-19 oleh Pieter Bleeker mencatat keberadaan belida lopis di Jawa, namun catatan selanjutnya hampir tidak ada. Selama lebih dari satu setengah abad, upaya pencarian di lokasi asal tidak menghasilkan temuan yang meyakinkan. Kurangnya data ilmiah, serta kemiripan morfologi dengan spesies belida lain, membuat IUCN pada 2020 menempatkan belida lopis dalam kategori Extinct (EX). Hasil survei lapangan yang intensif pada 2024-2025 mengubah pandangan tersebut ketika tim BRIN berhasil mengumpulkan sampel hidup dari beberapa sungai di Jawa, Sumatera, dan Kalimantan.</p>
+
+<h2>Dampak positif bagi konservasi dan masa depan</h2>
+<p>Keberhasilan budidaya belida lopis membuka peluang untuk memperbanyak populasi di luar habitat alaminya. Anak ikan yang berhasil dibesarkan di TMII dapat dipindahkan ke kolam rehabilitasi di daerah-daerah yang pernah menjadi rumahnya, seperti Sungai Citarum dan Sungai Batanghari. Dengan demikian, program restocking dapat dimulai secara bertahap, sambil terus memantau adaptasi ikan terhadap kondisi lingkungan yang berubah akibat polusi dan perubahan iklim.</p>
+
+<h2>Langkah selanjutnya dan harapan jangka panjang</h2>
+<p>Para peneliti menargetkan untuk menghasilkan setidaknya seratus ekor belida lopis dalam dua tahun ke depan, dengan harapan populasi liar dapat pulih secara bertahap. Selain itu, mereka berencana mengembangkan modul edukasi bagi masyarakat sekitar sungai, agar warga memahami pentingnya melestarikan habitat alami dan tidak melakukan penangkapan berlebihan. Jika upaya ini berhasil, belida lopis tidak hanya akan kembali muncul di perairan Indonesia, tetapi juga menjadi simbol keberhasilan konservasi spesies yang pernah dianggap hilang.</p>
